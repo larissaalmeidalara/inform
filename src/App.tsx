@@ -553,6 +553,10 @@ function ResilientImage({
 }) {
   const [hasError, setHasError] = useState(false);
 
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
+
   if (hasError) {
     return (
       <div
@@ -578,6 +582,11 @@ function ResilientImage({
   );
 }
 
+const VALID_ITEM_IDS = new Set([
+  ...TECH_CURIOSITIES.map((c) => c.id),
+  ...NEWS_ARTICLES.map((a) => a.id),
+]);
+
 export default function App() {
   // Curiosidades & Simuladores
   const [curiosityCat, setCuriosityCat] = useState<CuriosityCategory>('Todas');
@@ -598,6 +607,7 @@ export default function App() {
 
   // Reader internal state
   const readerScrollRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [largeText, setLargeText] = useState(false);
   const [copiedCitation, setCopiedCitation] = useState(false);
@@ -610,13 +620,15 @@ export default function App() {
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
   const [newsletterError, setNewsletterError] = useState('');
 
-  // Saved Reading List (persisted)
+  // Saved Reading List (persisted & sanitized against valid item IDs)
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem(SAVED_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.filter((id): id is string => typeof id === 'string' && VALID_ITEM_IDS.has(id));
+        }
       }
     } catch {
       // Ignore storage errors
@@ -635,17 +647,43 @@ export default function App() {
   useEffect(() => {
     setScrollProgress(0);
     setHighlightedCitationId(null);
+    setCopiedCitation(false);
     if (readerScrollRef.current) readerScrollRef.current.scrollTop = 0;
   }, [readerTarget?.data.id]);
 
   useEffect(() => {
-    if (!readerTarget) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setReaderTarget(null);
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
     };
+  }, []);
+
+  const closeNewsletterModal = () => {
+    setNewsletterSubmitted(false);
+    setNewsletterEmail('');
+    setNewsletterError('');
+    setIsNewsletterOpen(false);
+  };
+
+  useEffect(() => {
+    const hasModal = Boolean(readerTarget || isNewsletterOpen || isSavedDrawerOpen);
+    if (!hasModal) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (readerTarget) setReaderTarget(null);
+      else if (isSavedDrawerOpen) setIsSavedDrawerOpen(false);
+      else if (isNewsletterOpen) closeNewsletterModal();
+    };
+
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [readerTarget]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [readerTarget, isNewsletterOpen, isSavedDrawerOpen]);
 
   const toggleSaveItem = (id: string) => {
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -701,19 +739,45 @@ export default function App() {
       readerTarget.kind === 'article'
         ? `${readerTarget.data.author.toUpperCase()}. ${readerTarget.data.title}. Observatório Politécnico, ${readerTarget.data.publishedAt}. (${readerTarget.data.affiliation}).`
         : `OBSERVATÓRIO POLITÉCNICO. ${readerTarget.data.title}. Fonte: ${readerTarget.data.source} (${readerTarget.data.year}).`;
+
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(text);
-      setCopiedCitation(true);
-      setTimeout(() => setCopiedCitation(false), 2200);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
     } catch {
-      setCopiedCitation(false);
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      setCopiedCitation(true);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedCitation(false), 2200);
     }
   };
 
   const handleNewsletterSubmit = (e: FormEvent) => {
     e.preventDefault();
     const trimmed = newsletterEmail.trim();
-    if (!trimmed || !trimmed.includes('@') || !trimmed.includes('.')) {
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+    if (!emailValid) {
       setNewsletterError('Informe um endereço de e-mail institucional ou pessoal válido.');
       return;
     }
@@ -721,11 +785,10 @@ export default function App() {
     setNewsletterSubmitted(true);
   };
 
-  const closeNewsletterModal = () => {
-    setNewsletterSubmitted(false);
-    setNewsletterEmail('');
-    setNewsletterError('');
-    setIsNewsletterOpen(false);
+  const handleSelectCitation = (citId: number) => {
+    setHighlightedCitationId(citId);
+    const noteEl = document.getElementById(`reader-citation-${citId}`);
+    noteEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   const renderParagraph = (text: string, pIndex: number) => {
@@ -749,7 +812,7 @@ export default function App() {
             <button
               key={idx}
               type="button"
-              onClick={() => setHighlightedCitationId(citId)}
+              onClick={() => handleSelectCitation(citId)}
               className="inline-flex items-center justify-center align-super text-[11px] font-mono font-medium text-[#1E3A8A] hover:underline px-0.5 cursor-pointer"
               title={`Ver nota de referência ${citId}`}
             >
@@ -1742,6 +1805,7 @@ export default function App() {
                           {readerTarget.data.citations.map((cit) => (
                             <li
                               key={cit.id}
+                              id={`reader-citation-${cit.id}`}
                               className={`text-xs leading-relaxed p-2.5 rounded transition-colors ${
                                 highlightedCitationId === cit.id ? 'bg-[#EEF2FF] text-[#1C1917]' : 'text-[#44403C]'
                               }`}
@@ -1875,7 +1939,10 @@ export default function App() {
                     id="newsletter-email"
                     type="email"
                     value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    onChange={(e) => {
+                      setNewsletterEmail(e.target.value);
+                      if (newsletterError) setNewsletterError('');
+                    }}
                     placeholder="pesquisador@universidade.edu.br"
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CEBE] rounded-md text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#1E3A8A] focus:outline-none"
                   />
