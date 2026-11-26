@@ -1,0 +1,8 @@
+{
+  "name": "Observatório Politécnico",
+  "description": "Portal acadêmico de notícias científicas e curiosidades tecnológicas com leitura interativa e verificação técnica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
