@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Observatório Politécnico — Notícias & Curiosidades Tecnológicas</title>
+    <title>Observatório Politécnico — Notícias &amp; Curiosidades Tecnológicas</title>
     <meta
       name="description"
       content="Portal acadêmico de jornalismo científico, avanços em computação e curiosidades tecnológicas verificadas."
     />
     <meta
       property="og:title"
-      content="Observatório Politécnico — Notícias & Curiosidades Tecnológicas"
+      content="Observatório Politécnico — Notícias &amp; Curiosidades Tecnológicas"
     />
     <meta
       property="og:description"
@@ -24,9 +24,2971 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --bg-paper: #FBF9F5;
+        --bg-surface: #F3EFE6;
+        --bg-surface-alt: #EAE4D7;
+        --bg-card: #FFFFFF;
+        --border-hairline: #E4DEC9;
+        --border-strong: #D6CEBE;
+        --ink-primary: #1C1917;
+        --ink-body: #292524;
+        --ink-secondary: #44403C;
+        --ink-muted: #57534E;
+        --ink-subtle: #78716C;
+        --accent-blue: #1E3A8A;
+        --accent-blue-hover: #172D6E;
+        --accent-green: #14532D;
+        --accent-terra: #9A3412;
+        --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-paper);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-paper);
+        color: var(--ink-primary);
+        line-height: 1.5;
+      }
+
+      h1, h2, h3, h4 {
+        margin: 0;
+        font-family: var(--font-serif);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button, input, select {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 2px;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .serif {
+        font-family: var(--font-serif);
+      }
+
+      .container {
+        max-width: 80rem;
+        margin: 0 auto;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+      }
+
+      /* Top Bar (Strict 3-Zone Contract) */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: rgba(251, 249, 245, 0.96);
+        backdrop-filter: blur(4px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .topbar-inner {
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .brand {
+        font-family: var(--font-serif);
+        font-size: 1.1875rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.15s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink-primary);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        border-radius: 6px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        line-height: 1.2;
+        padding: 0.55rem 1rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .btn-primary {
+        background-color: var(--accent-blue);
+        color: #FFFFFF;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-blue-hover);
+      }
+
+      .btn-dark {
+        background-color: var(--ink-primary);
+        color: #FFFFFF;
+        padding: 0.65rem 1.05rem;
+        font-size: 0.875rem;
+      }
+
+      .btn-dark:hover {
+        background-color: var(--ink-body);
+      }
+
+      .btn-outline {
+        background-color: var(--bg-paper);
+        color: var(--ink-secondary);
+        border-color: var(--border-strong);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--bg-surface);
+      }
+
+      .btn-surface {
+        background-color: var(--bg-surface);
+        color: var(--ink-primary);
+        border-color: var(--border-strong);
+      }
+
+      .btn-surface:hover {
+        background-color: var(--bg-surface-alt);
+      }
+
+      .btn-saved {
+        background-color: var(--accent-blue);
+        color: #FFFFFF;
+        border-color: var(--accent-blue);
+      }
+
+      .btn-icon {
+        padding: 0.45rem;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background: transparent;
+        color: var(--ink-secondary);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn-icon:hover {
+        background-color: var(--bg-surface);
+        color: var(--ink-primary);
+      }
+
+      .btn-icon.saved {
+        background-color: var(--accent-blue);
+        border-color: var(--accent-blue);
+        color: #FFFFFF;
+      }
+
+      /* Metadata & Kickers (Zero-Pill Rule) */
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .meta-accent {
+        color: var(--accent-blue);
+        font-weight: 600;
+      }
+
+      .kicker {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent-blue);
+      }
+
+      /* Hero Spotlight */
+      .section-border {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .hero-section {
+        padding: 2.5rem 0 3rem;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-section {
+          padding: 3.5rem 0;
+        }
+        .hero-grid {
+          grid-template-columns: repeat(12, 1fr);
+          gap: 3rem;
+        }
+        .hero-left {
+          grid-column: span 6;
+        }
+        .hero-right {
+          grid-column: span 6;
+        }
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .hero-title {
+        font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+        font-weight: 600;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+        text-wrap: balance;
+        margin-top: 0.85rem;
+      }
+
+      .hero-deck {
+        margin-top: 1.25rem;
+        font-size: 1.0625rem;
+        color: var(--ink-secondary);
+        line-height: 1.65;
+        max-width: 40rem;
+      }
+
+      .hero-summary {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+        line-height: 1.65;
+        max-width: 40rem;
+      }
+
+      .hero-footer {
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .hero-right {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .media-btn {
+        display: block;
+        width: 100%;
+        flex: 1;
+        padding: 0;
+        border: 1px solid var(--border-hairline);
+        border-radius: 6px;
+        overflow: hidden;
+        background-color: var(--bg-surface);
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .media-frame {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 4 / 3;
+        position: relative;
+        overflow: hidden;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-right .media-frame {
+          aspect-ratio: auto;
+          min-height: 360px;
+        }
+      }
+
+      .media-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+
+      .media-btn:hover .media-frame img {
+        transform: scale(1.015);
+      }
+
+      .img-fallback {
+        width: 100%;
+        height: 100%;
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+        background-color: #EFEAE0;
+        color: var(--ink-muted);
+      }
+
+      .caption {
+        margin-top: 0.65rem;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        line-height: 1.5;
+      }
+
+      .utility-strip {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      /* Section Headers & Filter Bars */
+      .section-block {
+        padding: 3rem 0;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      @media (min-width: 768px) {
+        .section-block {
+          padding: 4rem 0;
+        }
+      }
+
+      .section-head {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      @media (min-width: 768px) {
+        .section-head-row {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 1.5rem;
+        }
+      }
+
+      .section-title {
+        margin-top: 0.5rem;
+        font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+        font-weight: 600;
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        color: var(--ink-primary);
+        text-wrap: balance;
+      }
+
+      .filter-toolbar {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      @media (min-width: 1024px) {
+        .filter-toolbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .segmented-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 8px;
+      }
+
+      .segmented-btn {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--ink-muted);
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .segmented-btn:hover {
+        color: var(--ink-primary);
+      }
+
+      .segmented-btn.active {
+        background-color: #FFFFFF;
+        color: var(--ink-primary);
+        box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+      }
+
+      .search-wrap {
+        position: relative;
+        width: 100%;
+      }
+
+      @media (min-width: 1024px) {
+        .search-wrap {
+          width: 18rem;
+        }
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0.5rem 2rem 0.5rem 2rem;
+        font-size: 0.75rem;
+        background-color: #FFFFFF;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        color: var(--ink-primary);
+      }
+
+      .search-input::placeholder {
+        color: var(--ink-subtle);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 0.65rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--ink-subtle);
+        pointer-events: none;
+      }
+
+      .search-clear {
+        position: absolute;
+        right: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        padding: 0.2rem;
+        color: var(--ink-subtle);
+        cursor: pointer;
+        display: none;
+      }
+
+      .search-clear.visible {
+        display: inline-flex;
+      }
+
+      /* Grids */
+      .sub-block {
+        padding: 2.5rem 0;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .grid-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .grid-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .grid-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .grid-4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .card-editorial {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .card-trigger {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: none;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .card-thumb {
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 6px;
+        border: 1px solid var(--border-hairline);
+        background-color: var(--bg-surface);
+        margin-bottom: 1rem;
+      }
+
+      .card-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+
+      .card-trigger:hover .card-thumb img {
+        transform: scale(1.02);
+      }
+
+      .card-title {
+        font-size: 1.1875rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--ink-primary);
+        text-wrap: balance;
+        transition: color 0.15s ease;
+      }
+
+      .card-trigger:hover .card-title {
+        color: var(--accent-blue);
+      }
+
+      .card-deck {
+        margin-top: 0.6rem;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+        line-height: 1.55;
+      }
+
+      .card-actions {
+        margin-top: 1.25rem;
+        padding-top: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      /* Simulators */
+      .sim-box {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 6px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .sim-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .sim-metrics-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      .sim-metrics-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .metric-cell {
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .metric-label {
+        display: block;
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-subtle);
+      }
+
+      .metric-val {
+        display: block;
+        margin-top: 0.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink-primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent-blue);
+        cursor: pointer;
+      }
+
+      /* Encyclopedia + Quiz Split */
+      .split-12 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding-top: 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .split-12 {
+          grid-template-columns: repeat(12, 1fr);
+        }
+        .col-7 {
+          grid-column: span 7;
+        }
+        .col-5 {
+          grid-column: span 5;
+        }
+      }
+
+      .list-divider > * + * {
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .curiosity-row {
+        padding: 1.25rem 0;
+      }
+
+      .curiosity-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .curiosity-toggle {
+        flex: 1;
+        text-align: left;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .curiosity-toggle h4 {
+        font-size: 1.15rem;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--ink-primary);
+        transition: color 0.15s ease;
+      }
+
+      .curiosity-toggle:hover h4 {
+        color: var(--accent-blue);
+      }
+
+      .curiosity-body {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.65;
+        color: var(--ink-body);
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      @media (min-width: 640px) {
+        .curiosity-body {
+          padding-left: 1.5rem;
+        }
+      }
+
+      .curiosity-foot {
+        padding-top: 0.65rem;
+        border-top: 1px solid #EBE6DF;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+      }
+
+      /* Quiz Box */
+      .quiz-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 6px;
+        padding: 1.5rem;
+        position: sticky;
+        top: 5.5rem;
+      }
+
+      .quiz-nums {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.4rem;
+        margin: 1rem 0 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .quiz-nums {
+          grid-template-columns: repeat(8, 1fr);
+        }
+      }
+
+      .quiz-num-btn {
+        height: 2rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        border-radius: 5px;
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-paper);
+        color: var(--ink-muted);
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .quiz-num-btn.active {
+        border-color: var(--accent-blue);
+        background-color: #FFFFFF;
+        color: var(--accent-blue);
+      }
+
+      .quiz-num-btn.correct {
+        border-color: rgba(20, 83, 45, 0.35);
+        background-color: rgba(220, 252, 231, 0.6);
+        color: var(--accent-green);
+      }
+
+      .quiz-num-btn.wrong {
+        border-color: rgba(154, 52, 18, 0.35);
+        background-color: rgba(254, 226, 226, 0.6);
+        color: var(--accent-terra);
+      }
+
+      .quiz-statement {
+        font-family: var(--font-serif);
+        font-size: 1.125rem;
+        line-height: 1.55;
+        color: var(--ink-primary);
+        min-height: 5.2rem;
+      }
+
+      .quiz-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+
+      .quiz-choice {
+        padding: 0.65rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background-color: #FFFFFF;
+        color: var(--ink-primary);
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .quiz-choice:hover:not(:disabled) {
+        border-color: var(--accent-blue);
+      }
+
+      .quiz-choice:disabled {
+        cursor: default;
+      }
+
+      .quiz-choice.state-right {
+        background-color: var(--accent-green);
+        border-color: var(--accent-green);
+        color: #FFFFFF;
+      }
+
+      .quiz-choice.state-wrong {
+        background-color: var(--accent-terra);
+        border-color: var(--accent-terra);
+        color: #FFFFFF;
+      }
+
+      .quiz-choice.state-muted {
+        background-color: var(--bg-paper);
+        border-color: var(--border-hairline);
+        color: var(--ink-subtle);
+      }
+
+      /* Research Briefs */
+      .brief-btn {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        align-items: center;
+        text-align: left;
+        background: none;
+        border: none;
+        padding: 1rem 0;
+        cursor: pointer;
+      }
+
+      @media (min-width: 768px) {
+        .brief-btn {
+          grid-template-columns: 2fr 2fr 5fr 3fr;
+          gap: 1.5rem;
+        }
+      }
+
+      .brief-btn:hover .brief-title {
+        color: var(--accent-blue);
+      }
+
+      .brief-detail {
+        padding: 0.75rem 0 1.25rem;
+        border-top: 1px solid #EBE6DF;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+        line-height: 1.6;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      @media (min-width: 768px) {
+        .brief-detail {
+          padding-left: 16.666%;
+        }
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        background-color: var(--bg-surface);
+        margin-top: 2rem;
+        padding: 3rem 0;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 2fr 1fr 1fr;
+        }
+      }
+
+      /* Modals & Drawers */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background-color: rgba(28, 25, 23, 0.58);
+        backdrop-filter: blur(2px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .backdrop.open {
+        display: flex;
+      }
+
+      @media (min-width: 640px) {
+        .backdrop.modal-pad {
+          padding: 1.5rem;
+        }
+      }
+
+      .reader-dialog {
+        width: 100%;
+        max-width: 72rem;
+        height: 100%;
+        background-color: var(--bg-paper);
+        border: 1px solid var(--border-hairline);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      @media (min-width: 640px) {
+        .reader-dialog {
+          height: 90vh;
+          border-radius: 8px;
+        }
+      }
+
+      .progress-track {
+        height: 2px;
+        width: 100%;
+        background-color: #EBE6DF;
+        flex-shrink: 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background-color: var(--accent-blue);
+        transition: width 0.12s ease-out;
+      }
+
+      .reader-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 1.5rem;
+        border-bottom: 1px solid var(--border-hairline);
+        background-color: var(--bg-paper);
+        flex-shrink: 0;
+      }
+
+      .reader-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 2rem 1.5rem 3rem;
+      }
+
+      @media (min-width: 1024px) {
+        .reader-scroll {
+          padding: 2.5rem 3rem 3.5rem;
+        }
+      }
+
+      .reader-inner {
+        max-width: 64rem;
+        margin: 0 auto;
+      }
+
+      .reader-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-top: 2rem;
+      }
+
+      @media (min-width: 1024px) {
+        .reader-layout {
+          grid-template-columns: 8fr 4fr;
+          gap: 3rem;
+        }
+        .reader-rail {
+          border-left: 1px solid var(--border-hairline);
+          padding-left: 2rem;
+        }
+      }
+
+      .reader-prose p {
+        color: var(--ink-body);
+        line-height: 1.8;
+        font-size: 1rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .reader-prose.large p {
+        font-size: 1.125rem;
+      }
+
+      .reader-prose p.dropcap::first-letter {
+        font-family: var(--font-serif);
+        font-size: 3.1rem;
+        font-weight: 600;
+        float: left;
+        margin-right: 0.7rem;
+        margin-top: 0.2rem;
+        line-height: 0.9;
+        color: var(--ink-primary);
+      }
+
+      .pullquote {
+        margin: 2rem 0;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--border-strong);
+        border-bottom: 1px solid var(--border-strong);
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.35rem;
+        line-height: 1.4;
+        color: var(--ink-primary);
+      }
+
+      .sup-cite {
+        background: none;
+        border: none;
+        padding: 0 2px;
+        vertical-align: super;
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        font-weight: 500;
+        color: var(--accent-blue);
+        cursor: pointer;
+      }
+
+      .sup-cite:hover {
+        text-decoration: underline;
+      }
+
+      .cite-item {
+        padding: 0.6rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        line-height: 1.55;
+        color: var(--ink-secondary);
+      }
+
+      .cite-item.highlighted {
+        background-color: #EEF2FF;
+        color: var(--ink-primary);
+      }
+
+      /* Newsletter Dialog */
+      .small-dialog {
+        width: 100%;
+        max-width: 28rem;
+        background-color: var(--bg-paper);
+        border: 1px solid var(--border-hairline);
+        border-radius: 8px;
+        padding: 1.75rem;
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.22);
+      }
+
+      /* Saved Drawer */
+      .backdrop.drawer-end {
+        justify-content: flex-end;
+      }
+
+      .drawer-panel {
+        width: 100%;
+        max-width: 26rem;
+        height: 100%;
+        background-color: var(--bg-paper);
+        border-left: 1px solid var(--border-hairline);
+        display: flex;
+        flex-direction: column;
+        box-shadow: -15px 0 35px rgba(0, 0, 0, 0.18);
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        margin-bottom: 0.35rem;
+      }
+
+      .field-control {
+        width: 100%;
+        padding: 0.6rem 0.8rem;
+        font-size: 0.875rem;
+        background-color: #FFFFFF;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        color: var(--ink-primary);
+      }
+
+      .empty-box {
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 6px;
+        margin-top: 1rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- Top Bar (3 Zonas) -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#topo" class="brand">Observatório Politécnico</a>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#curiosidades">Curiosidades</a>
+          <a href="#laboratorio">Simuladores</a>
+          <a href="#noticias">Notícias</a>
+          <a href="#pesquisa">Pesquisa &amp; Labs</a>
+        </nav>
+
+        <button type="button" id="open-newsletter-btn" class="btn btn-primary">
+          Assinar Boletim
+        </button>
+      </div>
+    </header>
+
+    <main id="topo" class="container">
+      <!-- Hero Spotlight: Curiosidade de Capa -->
+      <section class="hero-section" aria-labelledby="lead-curiosity-title">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div>
+              <div class="meta-row">
+                <span class="meta-accent">Edição 48 · Especial Curiosidades</span>
+                <span aria-hidden="true">·</span>
+                <span>História da Computação</span>
+                <span aria-hidden="true">·</span>
+                <span class="mono">1969</span>
+              </div>
+
+              <h1 id="lead-curiosity-title" class="hero-title">
+                O software do Programa Apollo era literalmente tecido à mão em fios de cobre
+              </h1>
+
+              <p class="hero-deck">
+                Antes dos chips de memória flash, os programas de navegação lunar eram entrelaçados fisicamente por tecelãs em anéis magnéticos de ferrite.
+              </p>
+
+              <p class="hero-summary">
+                A memória permanente (ROM) do computador de bordo da missão Apollo 11 não era gravada por laser ou litografia: operárias especializadas passavam fios de cobre por dentro ou por fora de minúsculos anéis de ferrite.
+              </p>
+            </div>
+
+            <div class="hero-footer">
+              <div style="font-size: 0.75rem; color: var(--ink-muted);">
+                <p class="mono" style="color: var(--ink-primary); font-weight: 500;">
+                  72 KB de ROM física · 64 fios possíveis por núcleo de ferrite
+                </p>
+                <p style="margin-top: 2px;">MIT Instrumentation Laboratory · Documentação Técnica R-577 (1968)</p>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0;">
+                <button type="button" id="hero-open-btn" class="btn btn-dark">
+                  <span>Explorar dossiê</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" id="hero-save-btn" class="btn btn-outline" style="padding: 0.65rem 0.9rem; font-size: 0.875rem;">
+                  <span data-save-label>Salvar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <button type="button" id="hero-img-btn" class="media-btn" aria-label="Abrir dossiê completo da memória Core Rope">
+              <div class="media-frame">
+                <img
+                  src="/src/assets/images/curiosity_apollo_core_1795131803875.jpg"
+                  alt="Módulo histórico de memória de corda magnética tecido com fios de cobre e anéis de ferrite"
+                  referrerpolicy="no-referrer"
+                  data-fallback-label="Acervo Histórico · Core Rope Memory"
+                />
+              </div>
+            </button>
+            <p class="caption">
+              Fig. 1 — Matriz de memória de corda magnética (Core Rope Memory) com anéis de ferrite e fios de cobre.
+            </p>
+          </div>
+        </div>
+
+        <div class="utility-strip">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+            <span>Nesta edição: <strong class="mono" style="color: var(--ink-primary);">10</strong> curiosidades verificadas</span>
+            <span aria-hidden="true">·</span>
+            <span><strong class="mono" style="color: var(--ink-primary);">2</strong> simuladores físicos</span>
+            <span aria-hidden="true">·</span>
+            <a href="#quiz-curiosidades" style="color: var(--accent-blue); font-weight: 600;">
+              Testar desafio Fato ou Mito (8 questões) →
+            </a>
+          </div>
+
+          <button type="button" id="open-saved-btn" class="btn btn-surface">
+            <span>Lista de Leitura</span>
+            <span id="saved-count-badge" class="mono" style="color: var(--accent-blue);">(0)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Seção Central: Curiosidades Tecnológicas -->
+      <section id="curiosidades" class="section-block" aria-labelledby="curiosidades-heading">
+        <div class="section-head">
+          <div class="section-head-row">
+            <div>
+              <p class="kicker">Curiosidades Tecnológicas Verificadas</p>
+              <h2 id="curiosidades-heading" class="section-title">
+                Histórias ocultas, física aplicada e engenhosidade do hardware
+              </h2>
+            </div>
+            <span id="curiosity-counter" class="mono" style="font-size: 0.75rem; color: var(--ink-muted);">
+              10 de 10 registros
+            </span>
+          </div>
+
+          <div class="filter-toolbar">
+            <div id="curiosity-tabs" class="segmented-group" role="tablist" aria-label="Filtrar curiosidades por categoria"></div>
+
+            <div class="search-wrap">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="curiosity-search"
+                type="search"
+                class="search-input"
+                placeholder="Buscar curiosidade, ano ou termo..."
+                aria-label="Buscar curiosidades tecnológicas"
+              />
+              <button type="button" id="curiosity-clear-search" class="search-clear" aria-label="Limpar busca">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galeria Fotográfica -->
+        <div class="sub-block">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;">
+            <h3 style="font-size: 1.375rem; font-weight: 600;">Acervo Fotográfico de Curiosidades</h3>
+            <span style="font-size: 0.75rem; color: var(--ink-muted);">Clique para abrir o dossiê completo</span>
+          </div>
+          <div id="visual-curiosities-grid" class="grid-3"></div>
+        </div>
+
+        <!-- Laboratório Interativo -->
+        <div id="laboratorio" class="sub-block">
+          <div style="margin-bottom: 1.5rem;">
+            <p class="kicker">Laboratório Interativo</p>
+            <h3 style="margin-top: 0.25rem; font-size: 1.5rem; font-weight: 600;">
+              Experimente os números por trás das curiosidades
+            </h3>
+          </div>
+
+          <div class="grid-2">
+            <!-- Simulador 1: Escala Histórica -->
+            <div class="sim-box">
+              <div>
+                <div class="sim-head">
+                  <div>
+                    <h4 style="font-size: 1.125rem; font-weight: 600;">Comparador de Escala Histórica</h4>
+                    <p style="font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px;">
+                      Da navegação lunar em 1969 ao carregador USB-C atual
+                    </p>
+                  </div>
+                  <span id="scale-year" class="mono" style="font-size: 0.75rem; color: var(--accent-blue);">1969</span>
+                </div>
+
+                <div id="scale-tabs" class="segmented-group" style="margin-top: 1rem; background-color: var(--bg-surface-alt);"></div>
+
+                <div class="sim-metrics-2">
+                  <div class="metric-cell">
+                    <span class="metric-label">Frequência de Clock</span>
+                    <span id="scale-clock" class="metric-val">2,048 MHz</span>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">Memória Endereçável</span>
+                    <span id="scale-ram" class="metric-val">4 KB RAM · 72 KB ROM</span>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">Massa do Sistema</span>
+                    <span id="scale-weight" class="metric-val">31,8 kg</span>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">Escala Relativa</span>
+                    <span id="scale-factor" class="metric-val" style="color: var(--accent-blue);">1× (referência histórica)</span>
+                  </div>
+                </div>
+              </div>
+
+              <p id="scale-note" style="margin-top: 1rem; font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.55;"></p>
+            </div>
+
+            <!-- Simulador 2: Latência da Luz -->
+            <div class="sim-box">
+              <div>
+                <div class="sim-head">
+                  <div>
+                    <h4 style="font-size: 1.125rem; font-weight: 600;">Simulador de Latência da Luz</h4>
+                    <p style="font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px;">
+                      Vácuo (299.792 km/s) contra fibra óptica (~204.218 km/s)
+                    </p>
+                  </div>
+                  <span class="mono" style="font-size: 0.75rem; color: var(--accent-blue);">n = 1,468</span>
+                </div>
+
+                <div id="latency-presets" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;"></div>
+
+                <div style="margin-top: 1.25rem;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.4rem;">
+                    <label for="distance-slider" style="font-weight: 500; color: var(--ink-secondary);">
+                      Distância do enlace óptico (ida simples)
+                    </label>
+                    <span id="distance-readout" class="mono" style="font-weight: 500; color: var(--ink-primary);">7.950 km</span>
+                  </div>
+                  <input id="distance-slider" type="range" min="500" max="45000" step="250" value="7950" />
+                </div>
+
+                <div class="sim-metrics-3">
+                  <div>
+                    <span class="metric-label">No Vácuo</span>
+                    <span id="latency-vacuum" class="metric-val">26.5 ms</span>
+                  </div>
+                  <div>
+                    <span class="metric-label">Na Fibra Óptica</span>
+                    <span id="latency-fiber" class="metric-val">38.9 ms</span>
+                  </div>
+                  <div>
+                    <span class="metric-label">Atraso do Vidro</span>
+                    <span id="latency-penalty" class="metric-val" style="color: var(--accent-terra);">+12.4 ms</span>
+                  </div>
+                </div>
+              </div>
+
+              <p style="margin-top: 1rem; font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.55;">
+                Em um cabo transoceânico de 8.000 km, a refração na sílica adiciona cerca de 12,5 ms por trajeto em comparação ao vácuo — motivando pesquisas em fibras de núcleo oco.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enciclopédia + Quiz -->
+        <div class="split-12">
+          <div class="col-7">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--border-hairline); gap: 1rem;">
+              <h3 style="font-size: 1.5rem; font-weight: 600;">Enciclopédia Rápida de Curiosidades</h3>
+              <span style="font-size: 0.75rem; color: var(--ink-muted);">Clique para expandir detalhes</span>
+            </div>
+            <div id="curiosity-accordion-list" class="list-divider"></div>
+          </div>
+
+          <aside id="quiz-curiosidades" class="col-5">
+            <div class="quiz-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-hairline);">
+                <div>
+                  <p class="kicker">Desafio Interativo</p>
+                  <h3 style="margin-top: 0.25rem; font-size: 1.25rem; font-weight: 600;">Fato ou Mito Tecnológico?</h3>
+                </div>
+                <span id="quiz-score" class="mono" style="font-size: 0.75rem; color: var(--ink-secondary);">0/8 acertos</span>
+              </div>
+
+              <div id="quiz-pagination" class="quiz-nums"></div>
+              <p id="quiz-statement" class="quiz-statement"></p>
+
+              <div class="quiz-actions">
+                <button type="button" id="quiz-btn-fact" class="quiz-choice">É Fato</button>
+                <button type="button" id="quiz-btn-myth" class="quiz-choice">É Mito</button>
+              </div>
+
+              <div id="quiz-feedback" style="display: none; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-hairline);">
+                <p id="quiz-verdict" style="font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem;"></p>
+                <p id="quiz-explanation" style="font-size: 0.75rem; line-height: 1.6; color: var(--ink-body);"></p>
+                <p id="quiz-source" style="font-size: 0.6875rem; color: var(--ink-muted); margin-top: 0.5rem;"></p>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.85rem;">
+                  <button type="button" id="quiz-next-btn" style="background: none; border: none; padding: 0; font-size: 0.75rem; font-weight: 600; color: var(--accent-blue); cursor: pointer;"></button>
+                  <button type="button" id="quiz-reset-btn" style="background: none; border: none; padding: 0; font-size: 0.75rem; color: var(--ink-muted); cursor: pointer;">Reiniciar</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Principais Notícias -->
+      <section id="noticias" class="section-block" aria-labelledby="principais-noticias-heading">
+        <div class="section-head">
+          <div class="section-head-row">
+            <div>
+              <p class="kicker">Jornalismo Científico</p>
+              <h2 id="principais-noticias-heading" class="section-title">Principais Notícias da Semana</h2>
+            </div>
+            <div id="news-tabs" class="segmented-group" role="tablist" aria-label="Filtrar notícias por área"></div>
+          </div>
+        </div>
+        <div id="news-grid" class="grid-4"></div>
+      </section>
+
+      <!-- Pesquisa & Labs -->
+      <section id="pesquisa" style="padding: 3.5rem 0;" aria-labelledby="pesquisa-heading">
+        <div class="section-head" style="padding-bottom: 1.5rem;">
+          <div class="section-head-row">
+            <div>
+              <p class="kicker">Notas de Laboratório &amp; Pré-Publicações</p>
+              <h2 id="pesquisa-heading" class="section-title">Despachos Recentes dos Departamentos</h2>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--ink-muted);">Selecione qualquer protocolo para consultar o resumo técnico.</span>
+          </div>
+        </div>
+        <div id="briefs-list" class="list-divider"></div>
+      </section>
+    </main>
+
+    <!-- Rodapé Editorial -->
+    <footer id="expediente" class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="serif" style="font-size: 1.25rem; font-weight: 700;">Observatório Politécnico</p>
+            <p style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--ink-secondary); max-width: 28rem; line-height: 1.6;">
+              Publicação editorial acadêmica dedicada a curiosidades tecnológicas verificadas, história da computação e divulgação científica universitária.
+            </p>
+          </div>
+
+          <div style="font-size: 0.75rem; color: var(--ink-muted);">
+            <p style="font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-primary); margin-bottom: 0.6rem;">Seções</p>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem;">
+              <li><a href="#curiosidades">Curiosidades Tecnológicas</a></li>
+              <li><a href="#laboratorio">Simuladores Interativos</a></li>
+              <li><a href="#noticias">Principais Notícias</a></li>
+              <li><a href="#pesquisa">Notas de Laboratório</a></li>
+            </ul>
+          </div>
+
+          <div style="font-size: 0.75rem; color: var(--ink-muted);">
+            <p style="font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-primary); margin-bottom: 0.6rem;">Edição &amp; Acesso</p>
+            <p>Edição nº 48 · Novembro de 2026</p>
+            <p style="margin-top: 0.35rem;">Acesso aberto para fins didáticos e acadêmicos.</p>
+            <button type="button" id="footer-newsletter-btn" style="margin-top: 0.75rem; background: none; border: none; padding: 0; font-size: 0.75rem; font-weight: 600; color: var(--accent-blue); cursor: pointer;">
+              Assinar boletim semanal →
+            </button>
+          </div>
+        </div>
+
+        <div style="padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; color: var(--ink-subtle);">
+          <span>© 2026 Observatório Politécnico. Redação Científica Universitária.</span>
+          <span>Conselho Editorial de Divulgação Tecnológica</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Leitor Editorial -->
+    <div id="reader-backdrop" class="backdrop modal-pad" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <div class="reader-dialog" id="reader-dialog-box">
+        <div class="progress-track"><div id="reader-progress" class="progress-fill"></div></div>
+        <div class="reader-toolbar">
+          <div id="reader-crumb" class="meta-row" style="min-width: 0;"></div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;">
+            <button type="button" id="reader-font-btn" class="btn btn-outline" style="padding: 0.4rem 0.75rem; font-size: 0.75rem;">Ampliar texto</button>
+            <button type="button" id="reader-save-btn" class="btn btn-outline" style="padding: 0.4rem 0.75rem; font-size: 0.75rem;">Salvar</button>
+            <button type="button" id="reader-close-btn" class="btn-icon" aria-label="Fechar leitura">✕</button>
+          </div>
+        </div>
+        <div id="reader-scroll" class="reader-scroll">
+          <div class="reader-inner">
+            <header style="max-width: 48rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-hairline);">
+              <div id="reader-meta" class="meta-row" style="margin-bottom: 1rem;"></div>
+              <h2 id="reader-title" style="font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 600; line-height: 1.15; text-wrap: balance;"></h2>
+              <p id="reader-deck" style="margin-top: 1rem; font-size: 1.0625rem; color: var(--ink-secondary); line-height: 1.65;"></p>
+            </header>
+
+            <div class="reader-layout">
+              <div id="reader-main-body" class="reader-prose"></div>
+              <aside id="reader-rail" class="reader-rail"></aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Boletim -->
+    <div id="newsletter-backdrop" class="backdrop modal-pad" role="dialog" aria-modal="true" aria-labelledby="newsletter-title">
+      <div class="small-dialog" id="newsletter-dialog-box">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-hairline);">
+          <div>
+            <p class="kicker">Boletim Semanal</p>
+            <h2 id="newsletter-title" style="margin-top: 0.25rem; font-size: 1.5rem; font-weight: 600;">Assinar Síntese Politécnica</h2>
+          </div>
+          <button type="button" id="newsletter-close-btn" class="btn-icon" aria-label="Fechar janela">✕</button>
+        </div>
+
+        <form id="newsletter-form" style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 1rem;" novalidate>
+          <p style="font-size: 0.875rem; color: var(--ink-secondary); line-height: 1.6;">
+            Receba a curadoria semanal de curiosidades tecnológicas verificadas, notas de laboratório e notícias científicas.
+          </p>
+          <div>
+            <label for="newsletter-email" class="field-label">E-mail acadêmico ou pessoal</label>
+            <input id="newsletter-email" type="email" class="field-control" placeholder="pesquisador@universidade.edu.br" />
+            <p id="newsletter-error" style="display: none; margin-top: 0.4rem; font-size: 0.75rem; color: var(--accent-terra);"></p>
+          </div>
+          <div>
+            <label for="newsletter-dept" class="field-label">Caderno de interesse principal</label>
+            <select id="newsletter-dept" class="field-control">
+              <option>Computação &amp; Sistemas</option>
+              <option>Física &amp; Fotônica</option>
+              <option>Engenharia Biomédica</option>
+              <option>Infraestrutura &amp; Telecomunicações</option>
+              <option>Interdisciplinar / Público Geral</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.65rem 1rem; font-size: 0.875rem;">
+            Confirmar assinatura gratuita
+          </button>
+        </form>
+
+        <div id="newsletter-success" style="display: none; padding-top: 1.25rem;">
+          <p style="font-size: 0.875rem; font-weight: 600; color: var(--accent-green);">
+            ✓ Inscrição confirmada para a próxima edição
+          </p>
+          <p id="newsletter-success-msg" style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--ink-muted); line-height: 1.6;"></p>
+          <button type="button" id="newsletter-done-btn" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.65rem 1rem; font-size: 0.875rem;">
+            Voltar ao portal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Lista de Leitura -->
+    <div id="saved-backdrop" class="backdrop drawer-end" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+      <div class="drawer-panel" id="saved-drawer-box">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-hairline);">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <h2 id="saved-title" style="font-size: 1.25rem; font-weight: 600;">Lista de Leitura</h2>
+            <span id="saved-drawer-count" class="mono" style="font-size: 0.75rem; color: var(--ink-muted);">(0)</span>
+          </div>
+          <button type="button" id="saved-close-btn" class="btn-icon" aria-label="Fechar lista de leitura">✕</button>
+        </div>
+        <div id="saved-drawer-body" style="flex: 1; overflow-y: auto; padding: 1.5rem;"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = 'observatorio_politecnico_saved_v1';
+        var C_VACUUM = 299792.458;
+        var C_FIBER = 299792.458 / 1.468;
+
+        var CURIOSITY_CATEGORIES = [
+          'Todas',
+          'História da Computação',
+          'Microeletrônica',
+          'Física & Materiais',
+          'Infraestrutura & Espaço'
+        ];
+
+        var NEWS_CATEGORIES = [
+          'Todas',
+          'Computação Quântica',
+          'Hardware',
+          'Bioengenharia',
+          'Infraestrutura'
+        ];
+
+        var SCALE_ITEMS = [
+          {
+            id: 'apollo',
+            label: 'Apollo AGC',
+            year: '1969',
+            clockMHz: '2,048 MHz',
+            ramText: '4 KB RAM · 72 KB ROM',
+            weight: '31,8 kg',
+            relativeFactor: '1× (referência histórica)',
+            note: 'Memória permanente tecida manualmente com fios de cobre em anéis de ferrite.'
+          },
+          {
+            id: 'ibmpc',
+            label: 'IBM PC 5150',
+            year: '1981',
+            clockMHz: '4,77 MHz',
+            ramText: '16 KB a 256 KB RAM',
+            weight: '11,3 kg',
+            relativeFactor: '2,3× frequência do AGC',
+            note: 'Primeiro computador pessoal padronizado da IBM usando processador Intel 8088.'
+          },
+          {
+            id: 'usbc',
+            label: 'Carregador USB-C',
+            year: '2026',
+            clockMHz: '48,0 MHz',
+            ramText: '32 KB RAM · 128 KB Flash',
+            weight: '0,085 kg',
+            relativeFactor: '23,4× frequência do AGC',
+            note: 'Microcontrolador ARM dedicado apenas a negociar tensão elétrica e temperatura.'
+          },
+          {
+            id: 'workstation',
+            label: 'Estação Acadêmica',
+            year: '2026',
+            clockMHz: '4.900 MHz',
+            ramText: '64 GB RAM',
+            weight: '1,62 kg',
+            relativeFactor: '2.392× frequência do AGC',
+            note: 'Mais de 16 milhões de vezes a capacidade de memória de trabalho do computador lunar.'
+          }
+        ];
+
+        var LATENCY_PRESETS = [
+          { label: 'SP ↔ Lisboa', km: 7950 },
+          { label: 'Volta à Terra', km: 40075 },
+          { label: 'Terra ↔ Lua', km: 384400 }
+        ];
+
+        var CURIOSITIES = [
+          {
+            id: 'apollo-core-rope',
+            index: '01',
+            title: 'O software do Programa Apollo era literalmente tecido à mão em fios de cobre',
+            deck: 'Antes dos chips de memória flash, os programas de navegação lunar eram entrelaçados fisicamente por tecelãs em anéis magnéticos de ferrite.',
+            category: 'História da Computação',
+            year: '1969',
+            featuredHero: true,
+            summary: 'A memória permanente (ROM) do computador de bordo da missão Apollo 11 não era gravada por laser ou litografia: operárias especializadas passavam fios de cobre por dentro ou por fora de minúsculos anéis de ferrite.',
+            mechanism: 'Cada anel magnético atuava como um transformador em miniatura. Quando um fio passava pelo centro do anel, representava o bit lógico 1; quando contornava pelo lado de fora, representava o bit 0. Selada em resina epóxi, a programação tornava-se imune a vibrações e radiação espacial.',
+            historicalOrigin: 'Desenvolvida pelo Laboratório de Instrumentação do MIT e montada na Raytheon, recebeu o apelido interno de "LOL memory" (Little Old Ladies memory) em referência às operárias têxteis recrutadas pela destreza manual.',
+            keyFigure: '72 KB de ROM física · 64 fios possíveis por núcleo de ferrite',
+            source: 'MIT Instrumentation Laboratory · Documentação Técnica R-577 (1968)',
+            image: '/src/assets/images/curiosity_apollo_core_1795131803875.jpg',
+            imageAlt: 'Módulo histórico de memória de corda magnética tecido com fios de cobre e anéis de ferrite',
+            imageCaption: 'Fig. 1 — Matriz de memória de corda magnética (Core Rope Memory) com anéis de ferrite e fios de cobre.'
+          },
+          {
+            id: 'harvard-mark-ii-mariposa',
+            index: '02',
+            title: 'O termo "bug" ganhou registro físico em 1947 com uma mariposa presa em um relé',
+            deck: 'Operadores do computador eletromecânico Harvard Mark II retiraram o inseto do Painel F e o colaram no diário técnico do laboratório.',
+            category: 'História da Computação',
+            year: '1947',
+            summary: 'Engenheiros já usavam "bug" no século XIX para falhas misteriosas, mas Grace Hopper e sua equipe imortalizaram o caso literal ao encontrar uma mariposa presa entre contatos metálicos.',
+            mechanism: 'O Harvard Mark II utilizava milhares de relés eletromagnéticos móveis. Atraída pelo calor e luz, uma mariposa ficou prensada entre as lâminas do relé nº 70 do Painel F, impedindo o fechamento do circuito lógico.',
+            historicalOrigin: 'Os operadores fixaram o inseto com fita adesiva no caderno de registros em 9 de setembro de 1947 e anotaram: "First actual case of bug being found".',
+            keyFigure: 'Relé nº 70 · Painel F · 15h45 de 9 de setembro de 1947',
+            source: 'Smithsonian National Museum of American History · Acervo Mark II',
+            image: '/src/assets/images/curiosity_mark_ii_bug_1795132043124.jpg',
+            imageAlt: 'Painel eletromecânico vintage de relés com bobinas de cobre e caderno de laboratório aberto',
+            imageCaption: 'Fig. 2 — Bancada com painel de relés eletromecânicos e diário de registros da década de 1940.'
+          },
+          {
+            id: 'pureza-silicio-nove-noves',
+            index: '03',
+            title: 'O silício de grau eletrônico é um dos materiais mais puros produzidos pela humanidade',
+            deck: 'Para que bilhões de transistores funcionem em uma única pastilha, tolera-se no máximo um átomo estranho a cada bilhão de átomos de silício.',
+            category: 'Física & Materiais',
+            year: 'Contemporâneo',
+            summary: 'Embora a areia de praia seja abundante em dióxido de silício, a microeletrônica moderna exige pureza de 99,9999999% — conhecida na indústria como "nove noves" (9N).',
+            mechanism: 'Um único átomo de impureza altera a banda proibida do semicondutor e cria armadilhas de carga que inutilizam transistores nanométricos. O material passa pelo processo Siemens e é puxado como monocristal pelo método Czochralski.',
+            historicalOrigin: 'Jan Czochralski descobriu acidentalmente o crescimento de monocristais em 1916 ao mergulhar sua caneta em estanho derretido em vez do tinteiro.',
+            keyFigure: 'Pureza de 99,9999999% · Máximo de 1 impureza por 10⁹ átomos',
+            source: 'Journal of Crystal Growth · Revisão Histórica Czochralski (1918–2024)',
+            image: '/src/assets/images/curiosity_silicon_ingot_1795132043555.jpg',
+            imageAlt: 'Lingote cilíndrico polido de silício monocristalino sobre suporte de ardósia em laboratório',
+            imageCaption: 'Fig. 3 — Lingote monocristalino de silício de alta pureza antes do fatiamento em lâminas.'
+          },
+          {
+            id: 'cabos-tubaroes-blindagem',
+            index: '04',
+            title: 'Cabos submarinos costeiros levam blindagem metálica contra mordidas de tubarão',
+            deck: 'Campos elétricos de alta tensão usados para alimentar amplificadores ópticos oceânicos atraíam ataques em águas rasas nos anos 1980.',
+            category: 'Infraestrutura & Espaço',
+            year: '1985–2026',
+            summary: 'Nos anos 1980, os primeiros cabos submarinos de fibra óptica sofreram falhas próximas à costa porque campos eletromagnéticos induziam mordidas exploratórias de tubarões.',
+            mechanism: 'Repetidores ópticos recebem corrente contínua de alta tensão por um tubo de cobre ao redor das fibras. O campo radial lembra sinais bioelétricos de presas captados pelas ampolas de Lorenzini dos tubarões, exigindo fitas de aço em águas rasas.',
+            historicalOrigin: 'O fenômeno foi documentado em 1985 no cabo experimental OPTICAN-1 nas Ilhas Canárias, levando à revisão das normas de proteção costeira.',
+            keyFigure: 'Alimentação de até 10.000 V DC em trechos transoceânicos',
+            source: 'International Cable Protection Committee (ICPC) · Technical Paper',
+            image: '/src/assets/images/news_deepsea_cable_1795131804331.jpg',
+            imageAlt: 'Corte transversal de cabo submarino blindado mostrando aço galvanizado, cobre e fibras ópticas',
+            imageCaption: 'Fig. 4 — Corte de cabo submarino destacando camadas de proteção metálica em torno do núcleo óptico.'
+          },
+          {
+            id: 'usb-c-vs-apollo',
+            index: '05',
+            title: 'Um carregador de parede USB-C moderno tem mais poder de cálculo que o computador lunar',
+            deck: 'Controladores minúsculos dedicados apenas a negociar tensão elétrica superam em mais de 20 vezes a frequência do Apollo Guidance Computer.',
+            category: 'Microeletrônica',
+            year: '2026',
+            summary: 'Controladores modernos de entrega de energia (USB Power Delivery) embutidos em carregadores executam microcontroladores ARM de 32 bits muito mais rápidos que o computador da Apollo 11.',
+            mechanism: 'Para negociar tensões entre 5 V e 48 V e monitorar temperatura e autenticação criptográfica, o chip opera tipicamente a 48 MHz com até 128 KB de memória flash — superando os 2,048 MHz e 72 KB de ROM do computador lunar.',
+            historicalOrigin: 'A miniaturização prevista por Gordon Moore em 1965 reduziu o custo de um processador completo de centenas de milhares de dólares para centavos em silício.',
+            keyFigure: '48 MHz (carregador USB-C) contra 2,048 MHz (Apollo AGC)',
+            source: 'Computer History Museum & Especificação USB-IF Power Delivery 3.1'
+          },
+          {
+            id: 'luz-na-fibra-lenta',
+            index: '06',
+            title: 'A luz viaja cerca de 31% mais devagar dentro de fibras ópticas do que no vácuo',
+            deck: 'O índice de refração do vidro de sílica reduz o pulso luminoso de ~300 mil km/s para cerca de 204 mil km/s.',
+            category: 'Física & Materiais',
+            year: 'Contemporâneo',
+            summary: 'Apesar de associarmos a fibra óptica à velocidade máxima de transmissão, a interação com os átomos do vidro desacelera consideravelmente o sinal luminoso.',
+            mechanism: 'No vácuo, a luz percorre 299.792 km/s. Na sílica dopada (índice n ≈ 1,468), a velocidade cai para cerca de 204.200 km/s. Por isso, fibras de núcleo oco preenchidas com ar são pesquisadas para reduzir latência.',
+            historicalOrigin: 'O guiamento por reflexão interna total foi demonstrado no século XIX em jatos de água iluminados, antes das fibras de Charles Kao em 1966.',
+            keyFigure: '~204.218 km/s na fibra de sílica contra 299.792 km/s no vácuo',
+            source: 'Nobel Lecture in Physics (Charles K. Kao, 2009) & ITU-T G.652'
+          },
+          {
+            id: 'primeiro-mouse-madeira',
+            index: '07',
+            title: 'O primeiro protótipo de mouse de computador foi esculpido em um bloco de madeira em 1964',
+            deck: 'Criado por Douglas Engelbart e Bill English, o dispositivo usava duas rodas metálicas perpendiculares e um único botão vermelho.',
+            category: 'História da Computação',
+            year: '1964',
+            summary: 'Antes de se tornar um periférico ergonômico, o "indicador de posição X-Y para sistemas de exibição" era uma caixa retangular de pinho.',
+            mechanism: 'Duas rodas metálicas finas dispostas a 90 graus tocavam a mesa e acionavam potenciômetros internos, traduzindo o deslocamento físico em coordenadas de tela.',
+            historicalOrigin: 'Batizado informalmente de "mouse" no Stanford Research Institute por lembrar um camundongo com cauda, estreou na apresentação de 1968 "The Mother of All Demos".',
+            keyFigure: '2 rodas ortogonais · 1 botão · Patente US 3,541,541',
+            source: 'SRI International Archive & Computer History Museum (1968)'
+          },
+          {
+            id: 'sondas-voyager-23-watts',
+            index: '08',
+            title: 'As sondas Voyager enviam dados de fora do Sistema Solar com apenas 23 watts de potência',
+            deck: 'O transmissor de rádio a mais de 24 bilhões de quilômetros consome menos energia que uma lâmpada doméstica comum.',
+            category: 'Infraestrutura & Espaço',
+            year: '1977–2026',
+            summary: 'Lançadas em 1977, Voyager 1 e 2 continuam transmitindo telemetria do espaço interestelar usando geradores termoelétricos de radioisótopos.',
+            mechanism: 'Quando o sinal atinge as antenas parabólicas de 70 metros da Deep Space Network na Terra, a potência captada é da ordem de 10⁻¹⁸ watts (attowatts), exigindo amplificadores criogênicos.',
+            historicalOrigin: 'O disco dourado a bordo (Voyager Golden Record) foi gravado em cobre banhado a ouro com áudio e imagens codificadas acompanhadas de instruções em binário.',
+            keyFigure: '23 W transmitidos · ~22 horas de viagem do sinal até a Terra',
+            source: 'NASA Jet Propulsion Laboratory · Deep Space Network Telemetry Specs'
+          },
+          {
+            id: 'gps-relatividade-einstein',
+            index: '09',
+            title: 'Sem correções da Relatividade de Einstein, o GPS acumularia erro de ~11 km por dia',
+            deck: 'Relógios atômicos em órbita sofrem dilatação temporal pela velocidade e adiantamento pela gravidade mais fraca.',
+            category: 'Infraestrutura & Espaço',
+            year: '1978–2026',
+            summary: 'A navegação por satélite depende de medições de tempo na casa dos nanossegundos, onde efeitos relativísticos tornam-se mensuráveis na engenharia cotidiana.',
+            mechanism: 'Pela velocidade orbital, os relógios atrasam 7 µs/dia (Relatividade Especial); pela gravidade menor a 20.200 km de altitude, adiantam 45 µs/dia (Relatividade Geral), exigindo ajuste líquido de +38 µs/dia.',
+            historicalOrigin: 'No satélite experimental NTS-2 em 1977, engenheiros incluíram uma chave seletora para testar com e sem ajuste relativístico, confirmando a teoria em 20 dias.',
+            keyFigure: '+38 microssegundos/dia de desvio líquido · 10,22999999543 MHz',
+            source: 'Living Reviews in Relativity · Neil Ashby (2003)'
+          },
+          {
+            id: 'bug-ano-2038-unix',
+            index: '10',
+            title: 'Sistemas embarcados de 32 bits enfrentarão o limite temporal de 19 de janeiro de 2038',
+            deck: 'Contadores Unix baseados em inteiros com sinal atingirão seu valor máximo exatamente às 03:14:07 UTC.',
+            category: 'Microeletrônica',
+            year: '2038',
+            summary: 'O Problema do Ano 2038 decorre da forma como sistemas POSIX antigos armazenam o tempo como segundos decorridos desde 1º de janeiro de 1970.',
+            mechanism: 'Um inteiro de 32 bits com sinal (int32) comporta até 2.147.483.647 segundos. Ao somar mais um segundo às 03:14:07 UTC de 19/01/2038, ocorre overflow para -2.147.483.648 (13 de dezembro de 1901).',
+            historicalOrigin: 'Sistemas modernos já migraram o tipo time_t para 64 bits (estendendo o calendário por ~292 bilhões de anos); o desafio persiste em equipamentos industriais legados.',
+            keyFigure: '2.147.483.647 segundos após 1970-01-01T00:00:00Z',
+            source: 'IEEE Std 1003.1 (POSIX) & Linux Kernel 64-bit time_t Specification'
+          }
+        ];
+
+        var QUIZ = [
+          {
+            id: 'q1',
+            statement: 'O layout QWERTY foi criado para tornar a digitação mais rápida possível em máquinas de escrever elétricas.',
+            isFact: false,
+            explanation: 'Mito. Christopher Sholes projetou o QWERTY na década de 1870 para afastar pares de letras comuns e evitar que braços mecânicos manuais travassem.',
+            source: 'Arquivo de Patentes dos EUA (US 207,559, 1878)'
+          },
+          {
+            id: 'q2',
+            statement: 'Satélites GPS corrigem seus relógios atômicos considerando tanto a Relatividade Especial quanto a Relatividade Geral.',
+            isFact: true,
+            explanation: 'Fato. Os relógios atrasam ~7 µs/dia pela velocidade e adiantam ~45 µs/dia pela gravidade menor, gerando saldo de +38 µs diários.',
+            source: 'Living Reviews in Relativity · Ashby, N. (2003)'
+          },
+          {
+            id: 'q3',
+            statement: 'Um pacote enviado por internet via cabo submarino viaja exatamente à velocidade da luz no vácuo.',
+            isFact: false,
+            explanation: 'Mito. Na fibra de sílica (n ≈ 1,468), a velocidade da luz cai para cerca de 204.200 km/s (~68% de c), além dos atrasos em repetidores.',
+            source: 'ITU-T Recommendation G.652'
+          },
+          {
+            id: 'q4',
+            statement: 'O código-fonte impresso do computador da Apollo 11 formava uma pilha mais alta que Margaret Hamilton.',
+            isFact: true,
+            explanation: 'Fato. A fotografia registrada no MIT em 1969 mostra a diretora de software ao lado da pilha completa de listagens do AGC, equivalente à sua altura.',
+            source: 'MIT Museum Archive (1969)'
+          },
+          {
+            id: 'q5',
+            statement: 'As sondas Voyager transmitem dados do espaço interestelar com menos potência que uma lâmpada de geladeira.',
+            isFact: true,
+            explanation: 'Fato. O transmissor opera com cerca de 23 watts, captados na Terra pelas antenas parabólicas de 70 metros da Deep Space Network.',
+            source: 'NASA Jet Propulsion Laboratory'
+          },
+          {
+            id: 'q6',
+            statement: 'O primeiro protótipo de mouse criado por Douglas Engelbart em 1964 utilizava sensor óptico infravermelho.',
+            isFact: false,
+            explanation: 'Mito. O protótipo original era esculpido em madeira de pinho e usava duas rodas metálicas perpendiculares ligadas a potenciômetros.',
+            source: 'SRI International Archive · Patente US 3,541,541'
+          },
+          {
+            id: 'q7',
+            statement: 'Cabos submarinos de fibra óptica transportam sinais de dados por impulsos elétricos em fios de cobre.',
+            isFact: false,
+            explanation: 'Mito. Dados viajam como pulsos de luz em vidro de sílica; o tubo de cobre serve apenas para alimentar amplificadores ópticos submersos.',
+            source: 'Submarine Telecoms Industry Report'
+          },
+          {
+            id: 'q8',
+            statement: 'A memória permanente da Apollo 11 resistia à radiação porque seus bits eram fios de cobre dentro ou fora de anéis de ferrite.',
+            isFact: true,
+            explanation: 'Fato. Na Core Rope Memory, cada bit era definido geometricamente na fiação física e selado em epóxi.',
+            source: 'MIT Instrumentation Laboratory · R-577'
+          }
+        ];
+
+        var ARTICLES = [
+          {
+            id: 'criogenia-fotonica-2026',
+            title: 'Interconexões fotônicas reduzem perda térmica em criostatos quânticos universitários',
+            deck: 'Pesquisadores substituem cabos coaxiais de cobre por feixes ópticos modulados a 15 milikelvin.',
+            category: 'Computação Quântica',
+            author: 'Profa. Dra. Helena Vasconcelos',
+            affiliation: 'Instituto de Física Aplicada · Lab. de Óptica Criogênica',
+            publishedAt: '19 Nov 2026',
+            readTimeMinutes: 6,
+            image: '/src/assets/images/hero_quantum_optics_1795131803776.jpg',
+            imageAlt: 'Criostato dourado cercado por espelhos ópticos e lasers em laboratório universitário',
+            imageCaption: 'Fig. 1 — Câmara de diluição criogênica acoplada a bancada interferométrica de precisão.',
+            pullQuote: 'Quando cada fio metálico transporta sinal e calor residual, o limite passa a ser termodinâmico.',
+            paragraphs: [
+              'A escalabilidade de processadores quânticos supercondutores enfrenta o gargalo térmico da cablagem coaxial dentro de refrigeradores de diluição.',
+              'Equipes de fotônica demonstraram um transdutor eletro-óptico que converte micro-ondas em modulação de fase sobre fibra monomodo [1], reduzindo em 68% a carga térmica passiva a 15 mK.',
+              'O arranjo usa nitreto de silício de baixo limiar [2], mantendo fidelidade acima de 99,2% e viabilizando interconexões ópticas modulares entre criostatos [3].'
+            ],
+            citations: [
+              { id: 1, label: 'Transdução eletro-óptica criogênica', reference: 'Vasconcelos, H. et al. Optical Readout at Millikelvin Regimes. Rev. Politécnica, 48(3).', year: '2026' },
+              { id: 2, label: 'Nitreto de silício em cavidades', reference: 'Mendes, R. & Sato, K. Low-loss Photonic Waveguides. J. Quantum Eng., 12.', year: '2025' },
+              { id: 3, label: 'Arquiteturas modulares de qubits', reference: 'Consórcio de Fotônica Integrada. Especificação Técnica v2.1.', year: '2026' }
+            ]
+          },
+          {
+            id: 'silicio-neuromorfico-pulsos',
+            title: 'Lâminas neuromórficas processam sinais sensoriais por eventos sem relógio central',
+            deck: 'Arquitetura assíncrona inspirada em sinapses ativa transistores apenas quando há variação no estímulo.',
+            category: 'Hardware',
+            author: 'Prof. Dr. Marcos Tadeu Nogueira',
+            affiliation: 'Departamento de Engenharia de Computação e Sistemas Digitais',
+            publishedAt: '17 Nov 2026',
+            readTimeMinutes: 5,
+            image: '/src/assets/images/news_neural_silicon_1795131803974.jpg',
+            imageAlt: 'Lâmina de silício neuromórfico com microcircuitos iridescentes sobre bancada óptica',
+            imageCaption: 'Fig. 1 — Protótipo CMOS de 28 nm com matrizes de neurônios de disparo.',
+            pullQuote: 'Eliminar o sinal de clock global remove o maior consumidor passivo de energia nos processadores de sensores.',
+            paragraphs: [
+              'Nos processadores tradicionais, bilhões de transistores recebem oscilações constantes mesmo quando os dados de entrada não mudam.',
+              'O chip adota computação orientada a eventos com pesos sinápticos em memória resistiva local [1], atingindo 420 µs de latência com 3,8 mW [2].'
+            ],
+            citations: [
+              { id: 1, label: 'Computação assíncrona orientada a eventos', reference: 'Nogueira, M. T. Event-Driven CMOS Arrays. IEEE Trans. Circuits.', year: '2026' },
+              { id: 2, label: 'Benchmark acústico de baixa potência', reference: 'Laboratório de Microeletrônica Integrada. Relatório 2026-09.', year: '2026' }
+            ]
+          },
+          {
+            id: 'bioeletronica-hidrogel-transiente',
+            title: 'Sensores de hidrogel biodegradável monitoram tecidos e se dissolvem após o ciclo clínico',
+            deck: 'Filmes condutores baseados em celulose bacteriana eliminam cirurgias secundárias de retirada.',
+            category: 'Bioengenharia',
+            author: 'Dra. Camila Duarte Alencar',
+            affiliation: 'Centro de Bioengenharia e Materiais Funcionais',
+            publishedAt: '14 Nov 2026',
+            readTimeMinutes: 4,
+            image: '/src/assets/images/news_bio_interface_1795131803792.jpg',
+            imageAlt: 'Pesquisadora segurando filme sensor bioeletrônico transparente com pinça acima de placa de Petri',
+            imageCaption: 'Fig. 1 — Membrana flexível de hidrogel condutor manipulada para teste de impedância.',
+            pullQuote: 'Projetar eletrônica para desaparecer exige o mesmo rigor que projetar materiais para durar décadas.',
+            paragraphs: [
+              'Eletrodos pós-operatórios frequentemente exigem segunda intervenção para retirada.',
+              'O hidrogel com nanocristais de celulose sustenta trilhas de magnésio por 21 dias [1], com encapsulamento lipídico calibrado em ±36 horas [2].'
+            ],
+            citations: [
+              { id: 1, label: 'Substratos de celulose bacteriana', reference: 'Alencar, C. D. et al. Biodegradable Hydrogel Interconnects. Biomaterials Sci., 19.', year: '2026' },
+              { id: 2, label: 'Controle de taxa de hidrólise', reference: 'Lima, P. H. Encapsulamento Lipídico em Dispositivos Transientes. 2025.', year: '2025' }
+            ]
+          },
+          {
+            id: 'cabos-submarinos-deteccao-sismica',
+            title: 'Fibras ópticas submarinas passam a atuar como sismógrafos distribuídos no fundo oceânico',
+            deck: 'Análise interferométrica da polarização da luz detecta microtremores sem instalar novos sensores.',
+            category: 'Infraestrutura',
+            author: 'Prof. Ricardo Bittencourt',
+            affiliation: 'Núcleo de Redes Ópticas e Geofísica Computacional',
+            publishedAt: '11 Nov 2026',
+            readTimeMinutes: 5,
+            image: '/src/assets/images/news_deepsea_cable_1795131804331.jpg',
+            imageAlt: 'Corte transversal de cabo submarino blindado mostrando aço, cobre e fibras ópticas',
+            imageCaption: 'Fig. 1 — Espécime em corte de cabo submarino exibindo proteção metálica e núcleo óptico.',
+            pullQuote: 'Mais de 1,4 milhão de quilômetros de vidro nos oceanos podem atuar como observatórios geofísicos.',
+            paragraphs: [
+              'Vibrações sísmicas alteram microscopicamente a polarização da luz que percorre fibras submarinas [1].',
+              'Em campanha no Atlântico Sul, pesquisadores isolaram tremores de magnitude 3,4 a 1.800 km da costa sem afetar o tráfego de dados [2].'
+            ],
+            citations: [
+              { id: 1, label: 'Sensoriamento por polarização', reference: 'Bittencourt, R. Submarine SOP Interferometry. Geophys. Lett.', year: '2026' },
+              { id: 2, label: 'Campanha Atlântico Sul', reference: 'Rede Nacional de Infraestrutura Óptica. Boletim nº 14.', year: '2026' }
+            ]
+          }
+        ];
+
+        var BRIEFS = [
+          {
+            id: 'rb-01',
+            code: 'PT-2026-041',
+            department: 'Sistemas Distribuídos',
+            title: 'Consenso tolerante a falhas bizantinas em redes de sensores agrícolas LoRaWAN',
+            abstract: 'Protocolo assíncrono validado em 120 nós com redução de 41% em retransmissões sob perda de pacote de 25%.',
+            leadInvestigator: 'Prof. Fábio Guimarães',
+            date: '18 Nov 2026',
+            citationsCount: 19,
+            readMinutes: 8
+          },
+          {
+            id: 'rb-02',
+            code: 'PT-2026-038',
+            department: 'Fotônica Integrada',
+            title: 'Guias de onda de baixa perda em niobato de lítio para moduladores de 100 GHz',
+            abstract: 'Acopladores em anel fabricados por litografia eletrônica com atenuação inferior a 0,4 dB/cm.',
+            leadInvestigator: 'Dra. Beatriz Kawamura',
+            date: '15 Nov 2026',
+            citationsCount: 34,
+            readMinutes: 11
+          },
+          {
+            id: 'rb-03',
+            code: 'PT-2026-034',
+            department: 'Segurança Criptográfica',
+            title: 'Verificação formal de implementações pós-quânticas em microcontroladores RISC-V',
+            abstract: 'Auditoria de resistência a ataques de canal lateral em variantes compactas de ML-KEM.',
+            leadInvestigator: 'Prof. André Rezende',
+            date: '10 Nov 2026',
+            citationsCount: 27,
+            readMinutes: 9
+          },
+          {
+            id: 'rb-04',
+            code: 'PT-2026-029',
+            department: 'Armazenamento de Energia',
+            title: 'Eletrólitos sólidos cerâmicos dopados com lantânio para faixas térmicas estendidas',
+            abstract: 'Estabilidade iônica ao longo de 1.200 ciclos mantendo 91,4% da capacidade nominal a -20 °C.',
+            leadInvestigator: 'Profa. Lívia Moraes',
+            date: '04 Nov 2026',
+            citationsCount: 42,
+            readMinutes: 7
+          }
+        ];
+
+        var validIds = new Set(
+          CURIOSITIES.map(function (c) { return c.id; }).concat(
+            ARTICLES.map(function (a) { return a.id; })
+          )
+        );
+
+        var state = {
+          curiosityCat: 'Todas',
+          curiosityQuery: '',
+          expandedCuriosityId: CURIOSITIES[1].id,
+          scaleId: 'apollo',
+          distanceKm: 7950,
+          quizIndex: 0,
+          quizAnswers: {},
+          newsCat: 'Todas',
+          expandedBriefId: BRIEFS[0].id,
+          readerTarget: null,
+          largeText: false,
+          highlightedCitationId: null,
+          savedIds: loadSaved()
+        };
+
+        function loadSaved() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed.filter(function (id) {
+              return typeof id === 'string' && validIds.has(id);
+            });
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveToStorage() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
+          } catch (e) {}
+        }
+
+        function isSaved(id) {
+          return state.savedIds.indexOf(id) !== -1;
+        }
+
+        function toggleSave(id) {
+          if (isSaved(id)) {
+            state.savedIds = state.savedIds.filter(function (x) { return x !== id; });
+          } else {
+            state.savedIds = state.savedIds.concat([id]);
+          }
+          saveToStorage();
+          syncAllSaveButtons();
+          if (document.getElementById('saved-backdrop').classList.contains('open')) {
+            renderSavedDrawer();
+          }
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function attachImageFallbacks(root) {
+          var imgs = (root || document).querySelectorAll('img');
+          imgs.forEach(function (img) {
+            if (img.dataset.boundFallback) return;
+            img.dataset.boundFallback = '1';
+            img.addEventListener('error', function () {
+              var parent = img.parentNode;
+              if (!parent) return;
+              var box = document.createElement('div');
+              box.className = 'img-fallback';
+              box.setAttribute('role', 'img');
+              box.setAttribute('aria-label', img.alt || 'Acervo Fotográfico');
+              box.innerHTML =
+                '<span class="serif" style="font-style:italic;font-size:0.875rem;color:#44403C;">' +
+                escapeHtml(img.dataset.fallbackLabel || 'Acervo Fotográfico') +
+                '</span><span style="margin-top:0.35rem;font-size:0.75rem;max-width:18rem;">' +
+                escapeHtml(img.alt || '') +
+                '</span>';
+              parent.replaceChild(box, img);
+            });
+          });
+        }
+
+        function bookmarkSvg(filled) {
+          return (
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="' +
+            (filled ? 'currentColor' : 'none') +
+            '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>'
+          );
+        }
+
+        function syncAllSaveButtons() {
+          var count = state.savedIds.length;
+          document.getElementById('saved-count-badge').textContent = '(' + count + ')';
+          document.getElementById('saved-drawer-count').textContent = '(' + count + ')';
+
+          var heroBtn = document.getElementById('hero-save-btn');
+          var heroSaved = isSaved(CURIOSITIES[0].id);
+          heroBtn.className = 'btn ' + (heroSaved ? 'btn-saved' : 'btn-outline');
+          heroBtn.style.padding = '0.65rem 0.9rem';
+          heroBtn.style.fontSize = '0.875rem';
+          heroBtn.innerHTML = bookmarkSvg(heroSaved) + '<span>' + (heroSaved ? 'Salvo' : 'Salvar') + '</span>';
+
+          if (state.readerTarget) {
+            var rBtn = document.getElementById('reader-save-btn');
+            var rSaved = isSaved(state.readerTarget.data.id);
+            rBtn.className = 'btn ' + (rSaved ? 'btn-saved' : 'btn-outline');
+            rBtn.textContent = rSaved ? 'Salvo' : 'Salvar';
+          }
+
+          renderVisualCuriosities();
+          renderCuriosityList();
+          renderNewsGrid();
+        }
+
+        function renderVisualCuriosities() {
+          var grid = document.getElementById('visual-curiosities-grid');
+          var items = CURIOSITIES.filter(function (c) { return !c.featuredHero && c.image; });
+          grid.innerHTML = items.map(function (item) {
+            var saved = isSaved(item.id);
+            return (
+              '<article class="card-editorial">' +
+                '<div>' +
+                  '<button type="button" class="card-trigger" data-open-curiosity="' + item.id + '">' +
+                    '<div class="card-thumb">' +
+                      '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.title) + '" referrerpolicy="no-referrer" />' +
+                    '</div>' +
+                    '<div class="meta-row" style="margin-bottom:0.5rem;">' +
+                      '<span class="mono" style="color:var(--accent-blue);">#' + item.index + '</span>' +
+                      '<span aria-hidden="true">·</span>' +
+                      '<span>' + escapeHtml(item.category) + '</span>' +
+                      '<span aria-hidden="true">·</span>' +
+                      '<span class="mono">' + escapeHtml(item.year) + '</span>' +
+                    '</div>' +
+                    '<h4 class="card-title">' + escapeHtml(item.title) + '</h4>' +
+                  '</button>' +
+                  '<p class="card-deck">' + escapeHtml(item.deck) + '</p>' +
+                '</div>' +
+                '<div class="card-actions">' +
+                  '<button type="button" data-open-curiosity="' + item.id + '" style="background:none;border:none;padding:0;font-size:0.75rem;font-weight:600;color:var(--accent-blue);cursor:pointer;">Ler dossiê ↗</button>' +
+                  '<button type="button" class="btn-icon' + (saved ? ' saved' : '') + '" data-toggle-save="' + item.id + '" aria-label="' + (saved ? 'Remover dos salvos' : 'Salvar curiosidade') + '">' +
+                    bookmarkSvg(saved) +
+                  '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+          attachImageFallbacks(grid);
+        }
+
+        function renderCuriosityTabs() {
+          var tabs = document.getElementById('curiosity-tabs');
+          tabs.innerHTML = CURIOSITY_CATEGORIES.map(function (cat) {
+            var active = state.curiosityCat === cat;
+            return (
+              '<button type="button" role="tab" aria-selected="' + active + '" class="segmented-btn' + (active ? ' active' : '') + '" data-curiosity-cat="' + escapeHtml(cat) + '">' +
+              escapeHtml(cat) +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        function renderCuriosityList() {
+          var q = state.curiosityQuery.trim().toLowerCase();
+          var list = CURIOSITIES.filter(function (item) {
+            if (state.curiosityCat !== 'Todas' && item.category !== state.curiosityCat) return false;
+            if (!q) return true;
+            return (
+              item.title.toLowerCase().indexOf(q) !== -1 ||
+              item.deck.toLowerCase().indexOf(q) !== -1 ||
+              item.mechanism.toLowerCase().indexOf(q) !== -1 ||
+              item.category.toLowerCase().indexOf(q) !== -1 ||
+              item.year.toLowerCase().indexOf(q) !== -1
+            );
+          });
+
+          document.getElementById('curiosity-counter').textContent = list.length + ' de ' + CURIOSITIES.length + ' registros';
+          var container = document.getElementById('curiosity-accordion-list');
+
+          if (list.length === 0) {
+            container.innerHTML =
+              '<div class="empty-box">' +
+                '<p class="serif" style="font-size:1.125rem;">Nenhuma curiosidade corresponde ao filtro aplicado</p>' +
+                '<button type="button" id="reset-curiosity-filters" class="btn btn-primary" style="margin-top:0.85rem;">Mostrar todas as 10 curiosidades</button>' +
+              '</div>';
+            document.getElementById('reset-curiosity-filters').addEventListener('click', function () {
+              state.curiosityCat = 'Todas';
+              state.curiosityQuery = '';
+              document.getElementById('curiosity-search').value = '';
+              document.getElementById('curiosity-clear-search').classList.remove('visible');
+              renderCuriosityTabs();
+              renderCuriosityList();
+            });
+            return;
+          }
+
+          container.innerHTML = list.map(function (cur) {
+            var open = state.expandedCuriosityId === cur.id;
+            var saved = isSaved(cur.id);
+            return (
+              '<article class="curiosity-row">' +
+                '<div class="curiosity-header">' +
+                  '<button type="button" class="curiosity-toggle" aria-expanded="' + open + '" data-expand-curiosity="' + cur.id + '">' +
+                    '<div class="meta-row" style="margin-bottom:0.35rem;">' +
+                      '<span class="mono" style="color:var(--accent-blue);">' + cur.index + '.</span>' +
+                      '<span>' + escapeHtml(cur.category) + '</span>' +
+                      '<span aria-hidden="true">·</span>' +
+                      '<span class="mono">' + escapeHtml(cur.year) + '</span>' +
+                    '</div>' +
+                    '<h4>' + escapeHtml(cur.title) + '</h4>' +
+                  '</button>' +
+                  '<div style="display:flex;align-items:center;gap:0.35rem;flex-shrink:0;">' +
+                    '<button type="button" class="btn-icon' + (saved ? ' saved' : '') + '" style="border-color:' + (saved ? 'var(--accent-blue)' : 'transparent') + ';" data-toggle-save="' + cur.id + '" aria-label="' + (saved ? 'Remover dos salvos' : 'Salvar curiosidade') + '">' +
+                      bookmarkSvg(saved) +
+                    '</button>' +
+                    '<button type="button" class="btn-icon" style="border-color:transparent;" data-expand-curiosity="' + cur.id + '" aria-label="' + (open ? 'Recolher' : 'Expandir') + '">' +
+                      (open ? '▲' : '▼') +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+                (open
+                  ? '<div class="curiosity-body">' +
+                      '<p>' + escapeHtml(cur.summary) + '</p>' +
+                      '<p style="color:var(--ink-secondary);"><strong>Explicação técnica: </strong>' + escapeHtml(cur.mechanism) + '</p>' +
+                      '<p style="color:var(--ink-secondary);"><strong>Origem histórica: </strong>' + escapeHtml(cur.historicalOrigin) + '</p>' +
+                      '<div class="curiosity-foot">' +
+                        '<span class="mono">' + escapeHtml(cur.keyFigure) + '</span>' +
+                        '<button type="button" data-open-curiosity="' + cur.id + '" style="background:none;border:none;padding:0;font-size:0.75rem;font-weight:600;color:var(--accent-blue);cursor:pointer;">Abrir ficha completa →</button>' +
+                      '</div>' +
+                    '</div>'
+                  : '') +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        function renderScaleSimulator() {
+          var tabs = document.getElementById('scale-tabs');
+          tabs.innerHTML = SCALE_ITEMS.map(function (item) {
+            var active = item.id === state.scaleId;
+            return (
+              '<button type="button" class="segmented-btn' + (active ? ' active' : '') + '" data-scale-id="' + item.id + '">' +
+              escapeHtml(item.label) +
+              '</button>'
+            );
+          }).join('');
+
+          var activeItem = SCALE_ITEMS.find(function (x) { return x.id === state.scaleId; }) || SCALE_ITEMS[0];
+          document.getElementById('scale-year').textContent = activeItem.year;
+          document.getElementById('scale-clock').textContent = activeItem.clockMHz;
+          document.getElementById('scale-ram').textContent = activeItem.ramText;
+          document.getElementById('scale-weight').textContent = activeItem.weight;
+          document.getElementById('scale-factor').textContent = activeItem.relativeFactor;
+          document.getElementById('scale-note').textContent = activeItem.note;
+        }
+
+        function formatDuration(ms) {
+          return ms >= 1000 ? (ms / 1000).toFixed(2) + ' s' : ms.toFixed(1) + ' ms';
+        }
+
+        function renderLatencySimulator() {
+          var presetsEl = document.getElementById('latency-presets');
+          presetsEl.innerHTML = LATENCY_PRESETS.map(function (p) {
+            var active = state.distanceKm === p.km;
+            return (
+              '<button type="button" class="btn ' + (active ? 'btn-outline' : 'btn-surface') + '" style="padding:0.4rem 0.7rem;font-size:0.75rem;' + (active ? 'background:#fff;border-color:var(--accent-blue);color:var(--ink-primary);' : '') + '" data-latency-km="' + p.km + '">' +
+              escapeHtml(p.label) +
+              '</button>'
+            );
+          }).join('');
+
+          var vacMs = (state.distanceKm / C_VACUUM) * 1000;
+          var fibMs = (state.distanceKm / C_FIBER) * 1000;
+          var diffMs = fibMs - vacMs;
+
+          document.getElementById('distance-slider').value = String(Math.min(state.distanceKm, 45000));
+          document.getElementById('distance-readout').textContent = state.distanceKm.toLocaleString('pt-BR') + ' km';
+          document.getElementById('latency-vacuum').textContent = formatDuration(vacMs);
+          document.getElementById('latency-fiber').textContent = formatDuration(fibMs);
+          document.getElementById('latency-penalty').textContent = '+' + formatDuration(diffMs);
+        }
+
+        function renderQuiz() {
+          var q = QUIZ[state.quizIndex];
+          var userAns = state.quizAnswers[q.id];
+          var answered = typeof userAns === 'boolean';
+
+          var totalAns = Object.keys(state.quizAnswers).length;
+          var totalRight = QUIZ.filter(function (item) {
+            return typeof state.quizAnswers[item.id] === 'boolean' && state.quizAnswers[item.id] === item.isFact;
+          }).length;
+
+          document.getElementById('quiz-score').textContent = totalRight + '/' + QUIZ.length + ' acertos';
+          document.getElementById('quiz-statement').textContent = '“' + q.statement + '”';
+
+          var pagEl = document.getElementById('quiz-pagination');
+          pagEl.innerHTML = QUIZ.map(function (item, idx) {
+            var ans = state.quizAnswers[item.id];
+            var cls = 'quiz-num-btn';
+            if (idx === state.quizIndex) cls += ' active';
+            else if (typeof ans === 'boolean') cls += ans === item.isFact ? ' correct' : ' wrong';
+            return '<button type="button" class="' + cls + '" data-quiz-idx="' + idx + '">0' + (idx + 1) + '</button>';
+          }).join('');
+
+          var btnFact = document.getElementById('quiz-btn-fact');
+          var btnMyth = document.getElementById('quiz-btn-myth');
+          btnFact.disabled = answered;
+          btnMyth.disabled = answered;
+          btnFact.className = 'quiz-choice';
+          btnMyth.className = 'quiz-choice';
+
+          if (answered) {
+            if (q.isFact) btnFact.classList.add('state-right');
+            else if (userAns === true) btnFact.classList.add('state-wrong');
+            else btnFact.classList.add('state-muted');
+
+            if (!q.isFact) btnMyth.classList.add('state-right');
+            else if (userAns === false) btnMyth.classList.add('state-wrong');
+            else btnMyth.classList.add('state-muted');
+          }
+
+          var fb = document.getElementById('quiz-feedback');
+          if (!answered) {
+            fb.style.display = 'none';
+          } else {
+            fb.style.display = 'block';
+            var right = userAns === q.isFact;
+            var verdictEl = document.getElementById('quiz-verdict');
+            verdictEl.style.color = right ? 'var(--accent-green)' : 'var(--accent-terra)';
+            verdictEl.textContent = right
+              ? '✓ Correto · ' + (q.isFact ? 'Fato verificado' : 'Mito desfeito')
+              : '✕ Na verdade trata-se de um ' + (q.isFact ? 'fato' : 'mito');
+
+            document.getElementById('quiz-explanation').textContent = q.explanation;
+            document.getElementById('quiz-source').textContent = 'Fonte: ' + q.source;
+
+            var nextBtn = document.getElementById('quiz-next-btn');
+            if (state.quizIndex < QUIZ.length - 1) {
+              nextBtn.style.display = 'inline';
+              nextBtn.textContent = 'Próxima afirmação →';
+            } else {
+              nextBtn.style.display = 'inline';
+              nextBtn.textContent = totalAns === QUIZ.length
+                ? 'Concluído: ' + totalRight + ' de ' + QUIZ.length + ' corretas'
+                : 'Revise os números acima';
+            }
+            document.getElementById('quiz-reset-btn').style.display = totalAns > 0 ? 'inline' : 'none';
+          }
+        }
+
+        function renderNewsTabs() {
+          var tabs = document.getElementById('news-tabs');
+          tabs.innerHTML = NEWS_CATEGORIES.map(function (cat) {
+            var active = state.newsCat === cat;
+            return (
+              '<button type="button" role="tab" aria-selected="' + active + '" class="segmented-btn' + (active ? ' active' : '') + '" data-news-cat="' + escapeHtml(cat) + '">' +
+              escapeHtml(cat) +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        function renderNewsGrid() {
+          var list = state.newsCat === 'Todas'
+            ? ARTICLES
+            : ARTICLES.filter(function (a) { return a.category === state.newsCat; });
+          var grid = document.getElementById('news-grid');
+
+          grid.innerHTML = list.map(function (a) {
+            var saved = isSaved(a.id);
+            return (
+              '<article class="card-editorial">' +
+                '<div>' +
+                  '<button type="button" class="card-trigger" data-open-article="' + a.id + '">' +
+                    '<div class="card-thumb">' +
+                      '<img src="' + escapeHtml(a.image) + '" alt="' + escapeHtml(a.imageAlt) + '" referrerpolicy="no-referrer" />' +
+                    '</div>' +
+                    '<div class="meta-row" style="margin-bottom:0.5rem;">' +
+                      '<span class="meta-accent">' + escapeHtml(a.category) + '</span>' +
+                      '<span aria-hidden="true">·</span>' +
+                      '<span class="mono">' + a.readTimeMinutes + ' min</span>' +
+                    '</div>' +
+                    '<h3 class="card-title" style="font-size:1.125rem;">' + escapeHtml(a.title) + '</h3>' +
+                  '</button>' +
+                  '<p class="card-deck" style="font-size:0.8125rem;">' + escapeHtml(a.deck) + '</p>' +
+                '</div>' +
+                '<div class="card-actions">' +
+                  '<span style="font-size:0.75rem;color:var(--ink-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(a.author) + '</span>' +
+                  '<div style="display:flex;align-items:center;gap:0.35rem;flex-shrink:0;">' +
+                    '<button type="button" class="btn-icon' + (saved ? ' saved' : '') + '" data-toggle-save="' + a.id + '" aria-label="' + (saved ? 'Remover dos salvos' : 'Salvar notícia') + '">' +
+                      bookmarkSvg(saved) +
+                    '</button>' +
+                    '<button type="button" class="btn btn-outline" style="padding:0.35rem 0.65rem;font-size:0.75rem;" data-open-article="' + a.id + '">Ler</button>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+          attachImageFallbacks(grid);
+        }
+
+        function renderBriefs() {
+          var container = document.getElementById('briefs-list');
+          container.innerHTML = BRIEFS.map(function (b) {
+            var open = state.expandedBriefId === b.id;
+            return (
+              '<div>' +
+                '<button type="button" class="brief-btn" aria-expanded="' + open + '" data-expand-brief="' + b.id + '">' +
+                  '<span class="mono" style="font-size:0.75rem;color:var(--accent-blue);">' + escapeHtml(b.code) + '</span>' +
+                  '<span style="font-size:0.75rem;font-weight:500;color:var(--ink-muted);">' + escapeHtml(b.department) + '</span>' +
+                  '<span class="serif brief-title" style="font-size:1rem;font-weight:500;color:var(--ink-primary);">' + escapeHtml(b.title) + '</span>' +
+                  '<span class="mono" style="font-size:0.75rem;color:var(--ink-muted);display:flex;align-items:center;justify-content:space-between;gap:1rem;">' +
+                    '<span>' + b.citationsCount + ' citações · ' + b.readMinutes + ' min</span>' +
+                    '<span>' + (open ? '▲' : '▼') + '</span>' +
+                  '</span>' +
+                '</button>' +
+                (open
+                  ? '<div class="brief-detail">' +
+                      '<p style="max-width:48rem;">' + escapeHtml(b.abstract) + '</p>' +
+                      '<div style="font-size:0.75rem;color:var(--ink-muted);text-align:right;">' +
+                        '<p style="font-weight:600;color:var(--ink-primary);">' + escapeHtml(b.leadInvestigator) + '</p>' +
+                        '<p class="mono" style="margin-top:2px;">' + escapeHtml(b.date) + '</p>' +
+                      '</div>' +
+                    '</div>'
+                  : '') +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        function formatParagraph(text, isFirst) {
+          var safe = escapeHtml(text).replace(/\[(\d+)\]/g, function (_, num) {
+            return '<button type="button" class="sup-cite" data-cite-id="' + num + '">[' + num + ']</button>';
+          });
+          return '<p class="' + (isFirst ? 'dropcap' : '') + '">' + safe + '</p>';
+        }
+
+        function openReader(kind, id) {
+          var data = kind === 'article'
+            ? ARTICLES.find(function (a) { return a.id === id; })
+            : CURIOSITIES.find(function (c) { return c.id === id; });
+          if (!data) return;
+
+          state.readerTarget = { kind: kind, data: data };
+          state.highlightedCitationId = null;
+
+          var isArt = kind === 'article';
+          document.getElementById('reader-crumb').innerHTML =
+            '<span class="meta-accent">' + escapeHtml(isArt ? data.category : 'Curiosidade ' + data.index) + '</span>' +
+            '<span aria-hidden="true">·</span>' +
+            '<span>' + escapeHtml(isArt ? data.affiliation : data.category) + '</span>';
+
+          document.getElementById('reader-meta').innerHTML = isArt
+            ? '<span class="mono">' + escapeHtml(data.publishedAt) + '</span><span aria-hidden="true">·</span><span>' + escapeHtml(data.author) + '</span><span aria-hidden="true">·</span><span class="mono">' + data.readTimeMinutes + ' min de leitura</span>'
+            : '<span>Dossiê de Curiosidade Tecnológica</span><span aria-hidden="true">·</span><span>' + escapeHtml(data.category) + '</span><span aria-hidden="true">·</span><span class="mono">Marco: ' + escapeHtml(data.year) + '</span>';
+
+          document.getElementById('reader-title').textContent = data.title;
+          document.getElementById('reader-deck').textContent = data.deck;
+
+          var mainBody = document.getElementById('reader-main-body');
+          mainBody.className = 'reader-prose' + (state.largeText ? ' large' : '');
+
+          var html = '';
+          if (data.image) {
+            html +=
+              '<figure style="margin:0 0 2rem;">' +
+                '<div style="aspect-ratio:16/9;overflow:hidden;border-radius:6px;border:1px solid var(--border-hairline);background:var(--bg-surface);">' +
+                  '<img src="' + escapeHtml(data.image) + '" alt="' + escapeHtml(data.imageAlt || data.title) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block;" />' +
+                '</div>' +
+                (data.imageCaption ? '<figcaption class="caption">' + escapeHtml(data.imageCaption) + '</figcaption>' : '') +
+              '</figure>';
+          }
+
+          if (isArt) {
+            html += formatParagraph(data.paragraphs[0], true);
+            if (data.paragraphs[1]) html += formatParagraph(data.paragraphs[1], false);
+            html += '<blockquote class="pullquote">“' + escapeHtml(data.pullQuote) + '”</blockquote>';
+            data.paragraphs.slice(2).forEach(function (p) { html += formatParagraph(p, false); });
+          } else {
+            html += formatParagraph(data.summary, true);
+            html += '<h3 style="font-size:1.25rem;font-weight:600;margin:1.25rem 0 0.5rem;">Mecanismo Físico e Técnico</h3>';
+            html += formatParagraph(data.mechanism, false);
+            html += '<blockquote class="pullquote mono" style="font-style:normal;font-size:1rem;">' + escapeHtml(data.keyFigure) + '</blockquote>';
+            html += '<h3 style="font-size:1.25rem;font-weight:600;margin:1.25rem 0 0.5rem;">Contexto e Origem Histórica</h3>';
+            html += formatParagraph(data.historicalOrigin, false);
+          }
+          mainBody.innerHTML = html;
+          attachImageFallbacks(mainBody);
+
+          var rail = document.getElementById('reader-rail');
+          if (isArt) {
+            rail.innerHTML =
+              '<h3 style="font-family:var(--font-sans);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);padding-bottom:0.75rem;border-bottom:1px solid var(--border-hairline);">Notas e Referências</h3>' +
+              '<ol style="list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-direction:column;gap:0.75rem;">' +
+                data.citations.map(function (c) {
+                  return (
+                    '<li id="reader-cite-' + c.id + '" class="cite-item">' +
+                      '<span class="mono" style="color:var(--accent-blue);font-weight:600;">[' + c.id + ']</span> ' +
+                      '<strong>' + escapeHtml(c.label) + '</strong><br/>' +
+                      '<span style="color:var(--ink-muted);">' + escapeHtml(c.reference) + ' (' + escapeHtml(c.year) + ')</span>' +
+                    '</li>'
+                  );
+                }).join('') +
+              '</ol>' +
+              copyBoxHtml();
+          } else {
+            rail.innerHTML =
+              '<h3 style="font-family:var(--font-sans);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);padding-bottom:0.75rem;border-bottom:1px solid var(--border-hairline);">Ficha Técnica do Arquivo</h3>' +
+              '<dl style="margin:1rem 0 0;font-size:0.75rem;display:flex;flex-direction:column;gap:0.85rem;">' +
+                '<div style="padding-bottom:0.65rem;border-bottom:1px solid #EBE6DF;"><dt style="color:var(--ink-subtle);text-transform:uppercase;font-size:0.6875rem;">Registro</dt><dd class="mono" style="margin:0.2rem 0 0;">CURIOSIDADE #' + escapeHtml(data.index) + '</dd></div>' +
+                '<div style="padding-bottom:0.65rem;border-bottom:1px solid #EBE6DF;"><dt style="color:var(--ink-subtle);text-transform:uppercase;font-size:0.6875rem;">Marco Cronológico</dt><dd class="mono" style="margin:0.2rem 0 0;">' + escapeHtml(data.year) + '</dd></div>' +
+                '<div style="padding-bottom:0.65rem;border-bottom:1px solid #EBE6DF;"><dt style="color:var(--ink-subtle);text-transform:uppercase;font-size:0.6875rem;">Dado de Referência</dt><dd class="mono" style="margin:0.2rem 0 0;">' + escapeHtml(data.keyFigure) + '</dd></div>' +
+                '<div><dt style="color:var(--ink-subtle);text-transform:uppercase;font-size:0.6875rem;">Fonte Primária</dt><dd style="margin:0.2rem 0 0;color:var(--ink-body);line-height:1.5;">' + escapeHtml(data.source) + '</dd></div>' +
+              '</dl>' +
+              copyBoxHtml();
+          }
+
+          syncAllSaveButtons();
+          document.getElementById('reader-scroll').scrollTop = 0;
+          document.getElementById('reader-progress').style.width = '0%';
+          openBackdrop('reader-backdrop');
+        }
+
+        function copyBoxHtml() {
+          return (
+            '<div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-hairline);">' +
+              '<h3 style="font-family:var(--font-sans);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:0.5rem;">Citação Acadêmica</h3>' +
+              '<p style="font-size:0.75rem;color:var(--ink-muted);line-height:1.55;margin-bottom:0.75rem;">Copie a referência bibliográfica padronizada para seminários e fichamentos.</p>' +
+              '<button type="button" id="reader-copy-cite-btn" class="btn btn-surface">Copiar citação</button>' +
+            '</div>'
+          );
+        }
+
+        function renderSavedDrawer() {
+          var body = document.getElementById('saved-drawer-body');
+          var savedCur = CURIOSITIES.filter(function (c) { return isSaved(c.id); });
+          var savedArt = ARTICLES.filter(function (a) { return isSaved(a.id); });
+
+          if (savedCur.length === 0 && savedArt.length === 0) {
+            body.innerHTML =
+              '<div style="padding:3rem 1rem;text-align:center;">' +
+                '<p class="serif" style="font-size:1.125rem;">Nenhum item salvo ainda</p>' +
+                '<p style="margin-top:0.5rem;font-size:0.75rem;color:var(--ink-muted);line-height:1.6;">Clique no marcador em qualquer curiosidade ou reportagem para guardá-la em seu caderno pessoal.</p>' +
+              '</div>';
+            return;
+          }
+
+          var html = '';
+          if (savedCur.length > 0) {
+            html += '<h3 style="font-family:var(--font-sans);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);padding-bottom:0.5rem;border-bottom:1px solid var(--border-hairline);">Curiosidades Salvas</h3>';
+            html += '<ul class="list-divider" style="list-style:none;padding:0;margin:0 0 2rem;">';
+            savedCur.forEach(function (c) {
+              html +=
+                '<li style="padding:0.9rem 0;display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">' +
+                  '<button type="button" data-saved-open-cur="' + c.id + '" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;">' +
+                    '<span style="display:block;font-size:0.6875rem;color:var(--accent-blue);font-weight:600;">' + escapeHtml(c.category) + ' · ' + escapeHtml(c.year) + '</span>' +
+                    '<span class="serif" style="display:block;margin-top:0.2rem;font-size:1rem;font-weight:500;color:var(--ink-primary);">' + escapeHtml(c.title) + '</span>' +
+                  '</button>' +
+                  '<button type="button" class="btn-icon" style="border-color:transparent;" data-toggle-save="' + c.id + '" aria-label="Remover">✕</button>' +
+                '</li>';
+            });
+            html += '</ul>';
+          }
+
+          if (savedArt.length > 0) {
+            html += '<h3 style="font-family:var(--font-sans);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);padding-bottom:0.5rem;border-bottom:1px solid var(--border-hairline);">Reportagens Salvas</h3>';
+            html += '<ul class="list-divider" style="list-style:none;padding:0;margin:0;">';
+            savedArt.forEach(function (a) {
+              html +=
+                '<li style="padding:0.9rem 0;display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">' +
+                  '<button type="button" data-saved-open-art="' + a.id + '" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;">' +
+                    '<span style="display:block;font-size:0.6875rem;color:var(--accent-blue);font-weight:600;">' + escapeHtml(a.category) + '</span>' +
+                    '<span class="serif" style="display:block;margin-top:0.2rem;font-size:1rem;font-weight:500;color:var(--ink-primary);">' + escapeHtml(a.title) + '</span>' +
+                  '</button>' +
+                  '<button type="button" class="btn-icon" style="border-color:transparent;" data-toggle-save="' + a.id + '" aria-label="Remover">✕</button>' +
+                '</li>';
+            });
+            html += '</ul>';
+          }
+          body.innerHTML = html;
+        }
+
+        function openBackdrop(id) {
+          document.getElementById(id).classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllOverlays() {
+          ['reader-backdrop', 'newsletter-backdrop', 'saved-backdrop'].forEach(function (id) {
+            document.getElementById(id).classList.remove('open');
+          });
+          state.readerTarget = null;
+          document.body.style.overflow = '';
+        }
+
+        function resetNewsletterModal() {
+          document.getElementById('newsletter-form').style.display = 'flex';
+          document.getElementById('newsletter-success').style.display = 'none';
+          document.getElementById('newsletter-email').value = '';
+          document.getElementById('newsletter-error').style.display = 'none';
+        }
+
+        // Event Delegation
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (!(t instanceof Element)) return;
+
+          var openCur = t.closest('[data-open-curiosity]');
+          if (openCur) {
+            openReader('curiosity', openCur.getAttribute('data-open-curiosity'));
+            return;
+          }
+
+          var openArt = t.closest('[data-open-article]');
+          if (openArt) {
+            openReader('article', openArt.getAttribute('data-open-article'));
+            return;
+          }
+
+          var savedCurBtn = t.closest('[data-saved-open-cur]');
+          if (savedCurBtn) {
+            closeAllOverlays();
+            openReader('curiosity', savedCurBtn.getAttribute('data-saved-open-cur'));
+            return;
+          }
+
+          var savedArtBtn = t.closest('[data-saved-open-art]');
+          if (savedArtBtn) {
+            closeAllOverlays();
+            openReader('article', savedArtBtn.getAttribute('data-saved-open-art'));
+            return;
+          }
+
+          var saveBtn = t.closest('[data-toggle-save]');
+          if (saveBtn) {
+            toggleSave(saveBtn.getAttribute('data-toggle-save'));
+            return;
+          }
+
+          var catBtn = t.closest('[data-curiosity-cat]');
+          if (catBtn) {
+            state.curiosityCat = catBtn.getAttribute('data-curiosity-cat');
+            renderCuriosityTabs();
+            renderCuriosityList();
+            return;
+          }
+
+          var expCur = t.closest('[data-expand-curiosity]');
+          if (expCur) {
+            var cid = expCur.getAttribute('data-expand-curiosity');
+            state.expandedCuriosityId = state.expandedCuriosityId === cid ? '' : cid;
+            renderCuriosityList();
+            return;
+          }
+
+          var scaleBtn = t.closest('[data-scale-id]');
+          if (scaleBtn) {
+            state.scaleId = scaleBtn.getAttribute('data-scale-id');
+            renderScaleSimulator();
+            return;
+          }
+
+          var latBtn = t.closest('[data-latency-km]');
+          if (latBtn) {
+            state.distanceKm = Number(latBtn.getAttribute('data-latency-km'));
+            renderLatencySimulator();
+            return;
+          }
+
+          var qIdxBtn = t.closest('[data-quiz-idx]');
+          if (qIdxBtn) {
+            state.quizIndex = Number(qIdxBtn.getAttribute('data-quiz-idx'));
+            renderQuiz();
+            return;
+          }
+
+          var newsCatBtn = t.closest('[data-news-cat]');
+          if (newsCatBtn) {
+            state.newsCat = newsCatBtn.getAttribute('data-news-cat');
+            renderNewsTabs();
+            renderNewsGrid();
+            return;
+          }
+
+          var briefBtn = t.closest('[data-expand-brief]');
+          if (briefBtn) {
+            var bid = briefBtn.getAttribute('data-expand-brief');
+            state.expandedBriefId = state.expandedBriefId === bid ? null : bid;
+            renderBriefs();
+            return;
+          }
+
+          var citeBtn = t.closest('[data-cite-id]');
+          if (citeBtn) {
+            var num = Number(citeBtn.getAttribute('data-cite-id'));
+            document.querySelectorAll('.cite-item').forEach(function (el) { el.classList.remove('highlighted'); });
+            var targetCite = document.getElementById('reader-cite-' + num);
+            if (targetCite) {
+              targetCite.classList.add('highlighted');
+              targetCite.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            return;
+          }
+
+          if (t.id === 'reader-copy-cite-btn' && state.readerTarget) {
+            var d = state.readerTarget.data;
+            var txt = state.readerTarget.kind === 'article'
+              ? d.author.toUpperCase() + '. ' + d.title + '. Observatório Politécnico, ' + d.publishedAt + '.'
+              : 'OBSERVATÓRIO POLITÉCNICO. ' + d.title + '. Fonte: ' + d.source + ' (' + d.year + ').';
+            copyText(txt, t);
+          }
+        });
+
+        function copyText(txt, btn) {
+          var done = function () {
+            btn.textContent = '✓ Referência copiada';
+            setTimeout(function () {
+              if (document.body.contains(btn)) btn.textContent = 'Copiar citação';
+            }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+          } else {
+            fallbackCopy(txt, done);
+          }
+        }
+
+        function fallbackCopy(txt, done) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = txt;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            if (document.execCommand('copy')) done();
+            document.body.removeChild(ta);
+          } catch (e) {}
+        }
+
+        // Static Control Bindings
+        document.getElementById('hero-open-btn').addEventListener('click', function () {
+          openReader('curiosity', CURIOSITIES[0].id);
+        });
+        document.getElementById('hero-img-btn').addEventListener('click', function () {
+          openReader('curiosity', CURIOSITIES[0].id);
+        });
+        document.getElementById('hero-save-btn').addEventListener('click', function () {
+          toggleSave(CURIOSITIES[0].id);
+        });
+
+        var searchInput = document.getElementById('curiosity-search');
+        var clearSearchBtn = document.getElementById('curiosity-clear-search');
+        searchInput.addEventListener('input', function () {
+          state.curiosityQuery = searchInput.value;
+          clearSearchBtn.classList.toggle('visible', state.curiosityQuery.length > 0);
+          renderCuriosityList();
+        });
+        clearSearchBtn.addEventListener('click', function () {
+          state.curiosityQuery = '';
+          searchInput.value = '';
+          clearSearchBtn.classList.remove('visible');
+          renderCuriosityList();
+        });
+
+        document.getElementById('distance-slider').addEventListener('input', function (e) {
+          state.distanceKm = Number(e.target.value);
+          renderLatencySimulator();
+        });
+
+        document.getElementById('quiz-btn-fact').addEventListener('click', function () {
+          var q = QUIZ[state.quizIndex];
+          if (typeof state.quizAnswers[q.id] !== 'boolean') {
+            state.quizAnswers[q.id] = true;
+            renderQuiz();
+          }
+        });
+        document.getElementById('quiz-btn-myth').addEventListener('click', function () {
+          var q = QUIZ[state.quizIndex];
+          if (typeof state.quizAnswers[q.id] !== 'boolean') {
+            state.quizAnswers[q.id] = false;
+            renderQuiz();
+          }
+        });
+        document.getElementById('quiz-next-btn').addEventListener('click', function () {
+          if (state.quizIndex < QUIZ.length - 1) {
+            state.quizIndex += 1;
+            renderQuiz();
+          }
+        });
+        document.getElementById('quiz-reset-btn').addEventListener('click', function () {
+          state.quizAnswers = {};
+          state.quizIndex = 0;
+          renderQuiz();
+        });
+
+        // Reader controls
+        document.getElementById('reader-scroll').addEventListener('scroll', function (e) {
+          var el = e.target;
+          var max = el.scrollHeight - el.clientHeight;
+          var pct = max <= 0 ? 100 : Math.min(100, Math.round((el.scrollTop / max) * 100));
+          document.getElementById('reader-progress').style.width = pct + '%';
+        });
+        document.getElementById('reader-font-btn').addEventListener('click', function () {
+          state.largeText = !state.largeText;
+          document.getElementById('reader-font-btn').textContent = state.largeText ? 'Fonte padrão' : 'Ampliar texto';
+          document.getElementById('reader-main-body').className = 'reader-prose' + (state.largeText ? ' large' : '');
+        });
+        document.getElementById('reader-save-btn').addEventListener('click', function () {
+          if (state.readerTarget) toggleSave(state.readerTarget.data.id);
+        });
+        document.getElementById('reader-close-btn').addEventListener('click', closeAllOverlays);
+
+        // Newsletter controls
+        function openNewsletter() {
+          resetNewsletterModal();
+          openBackdrop('newsletter-backdrop');
+        }
+        document.getElementById('open-newsletter-btn').addEventListener('click', openNewsletter);
+        document.getElementById('footer-newsletter-btn').addEventListener('click', openNewsletter);
+        document.getElementById('newsletter-close-btn').addEventListener('click', closeAllOverlays);
+        document.getElementById('newsletter-done-btn').addEventListener('click', closeAllOverlays);
+
+        var emailInput = document.getElementById('newsletter-email');
+        var emailErr = document.getElementById('newsletter-error');
+        emailInput.addEventListener('input', function () {
+          emailErr.style.display = 'none';
+        });
+
+        document.getElementById('newsletter-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = emailInput.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+            emailErr.textContent = 'Informe um endereço de e-mail institucional ou pessoal válido.';
+            emailErr.style.display = 'block';
+            return;
+          }
+          var dept = document.getElementById('newsletter-dept').value;
+          document.getElementById('newsletter-form').style.display = 'none';
+          document.getElementById('newsletter-success').style.display = 'block';
+          document.getElementById('newsletter-success-msg').innerHTML =
+            'O resumo editorial da área <strong>' + escapeHtml(dept) + '</strong> será enviado às sextas-feiras para <span class="mono" style="color:var(--ink-primary);">' + escapeHtml(val) + '</span>.';
+        });
+
+        // Saved Drawer controls
+        document.getElementById('open-saved-btn').addEventListener('click', function () {
+          renderSavedDrawer();
+          openBackdrop('saved-backdrop');
+        });
+        document.getElementById('saved-close-btn').addEventListener('click', closeAllOverlays);
+
+        // Backdrop click & Escape key
+        ['reader-backdrop', 'newsletter-backdrop', 'saved-backdrop'].forEach(function (id) {
+          document.getElementById(id).addEventListener('click', function (e) {
+            if (e.target.id === id) closeAllOverlays();
+          });
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeAllOverlays();
+        });
+
+        // Initial Render
+        attachImageFallbacks(document);
+        renderCuriosityTabs();
+        renderVisualCuriosities();
+        renderScaleSimulator();
+        renderLatencySimulator();
+        renderCuriosityList();
+        renderQuiz();
+        renderNewsTabs();
+        renderNewsGrid();
+        renderBriefs();
+        syncAllSaveButtons();
+      })();
+    </script>
   </body>
 </html>
